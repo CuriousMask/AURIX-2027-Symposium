@@ -8,26 +8,26 @@ export default {
     extend: {
       // ─── AURIX Brand Colors ──────────────────────────────────────────
       colors: {
-        obsidian:  '#080B16',
-        violet:    '#542BCE',
-        'electric-blue': '#1677FF',
-        cyan:      '#20E3D2',
-        ice:       '#F4F5FA',
-        graphite:  '#252A3B',
+        obsidian:  '#0E0720',
+        violet:    '#FF2E88',
+        'electric-blue': '#00E5CC',
+        cyan:      '#00E5CC',
+        ice:       '#FFF7FB',
+        graphite:  '#1A1030',
 
         // Supporting shades
-        'violet-dark':  '#3B1E9E',
-        'violet-light': '#7B55E0',
-        'blue-dark':    '#0E55CC',
-        'blue-light':   '#4D9EFF',
-        'cyan-dark':    '#14A99F',
-        'cyan-light':   '#6FFAF2',
+        'violet-dark':  '#C91F69',
+        'violet-light': '#FF69A8',
+        'blue-dark':    '#00A99B',
+        'blue-light':   '#44F2DD',
+        'cyan-dark':    '#00A99B',
+        'cyan-light':   '#44F2DD',
 
         // Non-Technical universe
-        magenta:   '#E0399B',
-        coral:     '#FF6B6B',
-        'warm-purple': '#9B4FD4',
-        'coral-light': '#FF9494',
+        magenta:   '#FF2E88',
+        coral:     '#FFD60A',
+        'warm-purple': '#241640',
+        'coral-light': '#FFE66B',
 
         // Neutrals
         'dark-900': '#040608',
