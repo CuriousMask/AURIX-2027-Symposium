@@ -58,7 +58,7 @@ export default function NonTechnicalPage() {
           </SectionReveal>
           <SectionReveal variant="left" delay={0.2}>
             <p className="text-ice/50 font-body max-w-lg leading-relaxed mb-8">
-              Four non-technical events, including Esports. Event details will be announced soon.
+              {nonTechnicalEvents.length} non-technical event entries, including Esports. Event details for the placeholder slot are pending official confirmation.
             </p>
           </SectionReveal>
           <SectionReveal variant="left" delay={0.3}>
@@ -128,9 +128,9 @@ export default function NonTechnicalPage() {
               </SectionReveal>
             ))}
 
-            {/* Regular events — responsive masonry-style grid */}
+            {/* Regular events — responsive grid */}
             <motion.div
-              className="grid grid-cols-1 sm:grid-cols-3 gap-6"
+              className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6"
               variants={staggerContainer(0.12)}
               initial="hidden"
               whileInView="visible"
@@ -138,12 +138,11 @@ export default function NonTechnicalPage() {
             >
               {nonTechnicalEvents.filter(e => !e.isEsports).map((event, i) => {
                 const Icon = icons[event.icon] ?? Music
-                const heights = ['sm:h-64', 'sm:h-72', 'sm:h-64']
                 return (
-                  <motion.div key={event.id} variants={staggerFadeUp}>
+                  <motion.div key={event.id} variants={staggerFadeUp} className="h-full">
                     <Link
                       to={`/non-technical/events/${event.slug}`}
-                      className={`block relative overflow-hidden rounded-sm p-7 group transition-all duration-500 ${heights[i]}`}
+                      className="block relative h-full min-h-[18rem] overflow-hidden rounded-sm p-7 group transition-all duration-500"
                       style={{
                         background: `linear-gradient(135deg, ${event.accent}08 0%, ${event.accent}03 100%)`,
                         border: `1px solid ${event.accent}25`,

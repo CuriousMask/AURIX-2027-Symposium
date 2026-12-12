@@ -189,6 +189,31 @@ export const nonTechnicalEvents = [
     isEsports: false,
   },
   {
+    id: 'nontech-04',
+    slug: 'nontech-04',
+    universe: 'non-technical',
+    title: 'Non-Technical Event 4 (PLACEHOLDER)', // PLACEHOLDER: replace with approved event name
+    shortTitle: 'Event 04',
+    tagline: pendingText,
+    description: pendingText,
+    longDescription: pendingText,
+    about: pendingText,
+    rules: [],
+    eligibility: pendingText,
+    registrationInstructions: pendingText,
+    image: null,
+    participationType: 'TBD',
+    teamSize: { min: null, max: null },
+    entryFee: 'TBD',
+    coordinator: { name: 'TBD', phone: 'TBD', email: 'TBD' },
+    prize: pendingPrize(),
+    registrationOpen: false,
+    coming_soon: true,
+    icon: 'sparkles',
+    accent: '#20E3D2',
+    isEsports: false,
+  },
+  {
     id: 'esports',
     slug: 'esports',
     universe: 'non-technical',
@@ -314,11 +339,12 @@ export const symposiumInfo = {
   },
   awards: {
     placements: [
-      { place: '1st', title: 'TBD' },
-      { place: '2nd', title: 'TBD' },
-      { place: '3rd', title: 'TBD' },
+      { place: '1st', title: 'Gold Medal' },
+      { place: '2nd', title: 'Silver Medal' },
+      { place: '3rd', title: 'Bronze Medal' },
     ],
-    participationCertificate: pendingText,
+    medalNote: 'Top three winners receive medals.',
+    participationCertificate: 'Every participant receives a participation certificate.',
   },
   schedule: [
     {

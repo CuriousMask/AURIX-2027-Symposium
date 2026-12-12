@@ -9,7 +9,6 @@ const footerLinks = {
     { label: 'Home',          path: '/' },
     { label: 'About AURIX',   path: '/about' },
     { label: 'Schedule',      path: '/schedule' },
-    { label: 'Gallery',       path: '/gallery' },
     { label: 'Contact',       path: '/contact' },
   ],
   Universes: [

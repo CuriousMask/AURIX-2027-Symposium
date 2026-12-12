@@ -7,10 +7,10 @@ import {
   ArrowRight, ChevronDown,
   Cpu, Code2, Database, Network,
   Music, Mic2, Palette, Gamepad2,
-  Trophy, Medal, Award,
+  Trophy, Medal, Award, FileText,
   Users,
   Clock, MapPin,
-  Star, Zap, Sparkles, Calendar, Image,
+  Star, Zap, Sparkles, Calendar,
 } from 'lucide-react'
 import ScrollRevealSection from '../../components/animations/ScrollRevealSection'
 import Countdown from '../../components/common/Countdown'
@@ -53,7 +53,6 @@ export default function HomePage() {
         <PrizesSection />
         <WhyAurixSection />
         <ScheduleSection />
-        <GalleryPreview />
         <ContactSection />
         <FunEventsSection />
       </div>
@@ -168,7 +167,7 @@ function AboutSection() {
                 {[
                   { label: 'Events', value: String(technicalEvents.length + nonTechnicalEvents.length) },
                   { label: 'Universes', value: '2' },
-                  { label: 'Awards', value: 'TBD' },
+                  { label: 'Medal Places', value: '3' },
                 ].map(({ label, value }) => (
                   <div key={label}>
                     <span className="font-display text-5xl font-bold text-gradient-blue block leading-none">{value}</span>
@@ -198,7 +197,7 @@ function HighlightsSection() {
     { label: 'Technical Events', value: String(technicalEvents.length), Icon: Cpu, color: '#1677FF' },
     { label: 'Non-Technical Events', value: String(nonTechnicalEvents.length), Icon: Sparkles, color: '#E0399B' },
     { label: 'Eligibility', value: 'TBD', Icon: Users, color: '#20E3D2' },
-    { label: 'Awards', value: 'TBD', Icon: Trophy, color: '#FFD700' },
+    { label: 'Awards', value: 'Medals + Certificates', Icon: Trophy, color: '#FFD700' },
   ]
   return (
     <section className="relative py-24" style={{ background: '#080B16' }}>
@@ -432,35 +431,85 @@ function PrizesSection() {
     ...prizeStyles[index],
   }))
   return (
-    <section className="relative py-24 overflow-hidden">
+    <section id="awards" className="relative py-24 overflow-hidden">
       <div className="absolute inset-0" style={{ background: '#080B16' }} />
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <ScrollRevealSection variant="fade"><div className="label-chip mb-8 mx-auto w-fit">Awards &amp; Recognition</div></ScrollRevealSection>
         <ScrollRevealSection variant="up" delay={0.08}>
-          <h2 className="section-heading text-center mb-3">Win. <span className="text-gradient-aurora">Celebrate.</span> Shine.</h2>
-          <p className="text-center font-body mb-14" style={{ color: 'rgba(244,245,250,0.35)' }}>Award details are subject to official confirmation.</p>
-        </ScrollRevealSection>
-        <motion.div className="grid grid-cols-1 sm:grid-cols-3 gap-6 max-w-3xl mx-auto"
-          variants={staggerContainer(0.15)} initial="hidden" whileInView="visible" viewport={{ once: true, amount: 0.2 }}>
-          {prizes.map(({ place, title, Icon, color, bg, border }) => (
-            <motion.div key={place} variants={staggerFadeUp}
-              className="p-8 flex flex-col items-center text-center rounded-sm"
-              style={{ background: bg, border: `1px solid ${border}` }}>
-              <motion.div className="w-16 h-16 rounded-full flex items-center justify-center mb-5"
-                style={{ background: `${color}12`, border: `1px solid ${color}28` }}
-                whileHover={{ scale: 1.08, rotate: 5 }} transition={{ duration: 0.2 }}>
-                <Icon size={28} style={{ color }} />
-              </motion.div>
-              <p className="font-display text-xs tracking-widest uppercase mb-1.5" style={{ color }}>{place} Place</p>
-              <p className="font-display text-xl font-bold text-ice">{title}</p>
-            </motion.div>
-          ))}
-        </motion.div>
-        <ScrollRevealSection variant="fade" delay={0.3}>
-          <p className="text-center mt-10 text-sm font-body" style={{ color: 'rgba(244,245,250,0.35)' }}>
-            {symposiumInfo.awards.participationCertificate}
+          <h2 className="section-heading text-center mb-3">Medals &amp; <span className="text-gradient-aurora">Certificates</span></h2>
+          <p className="text-center font-body mb-12" style={{ color: 'rgba(244,245,250,0.45)' }}>
+            Recognition for winners and every participant.
           </p>
         </ScrollRevealSection>
+        <motion.div
+          className="grid grid-cols-1 md:grid-cols-2 gap-6 max-w-5xl mx-auto"
+          variants={staggerContainer(0.15)}
+          initial="hidden"
+          whileInView="visible"
+          viewport={{ once: true, amount: 0.15 }}
+        >
+          <motion.article
+            variants={staggerFadeUp}
+            whileHover={{ y: -4 }}
+            transition={{ duration: 0.2 }}
+            className="card-glass h-full rounded-sm p-7 sm:p-8"
+            style={{ borderColor: 'rgba(255,215,0,0.22)' }}
+          >
+            <div className="flex items-center gap-4 mb-7">
+              <div className="w-14 h-14 rounded-full flex items-center justify-center flex-shrink-0"
+                style={{ background: 'rgba(255,215,0,0.08)', border: '1px solid rgba(255,215,0,0.24)' }}>
+                <Trophy size={26} style={{ color: '#FFD700' }} />
+              </div>
+              <div>
+                <p className="font-body text-xs tracking-widest uppercase mb-1" style={{ color: '#FFD700' }}>Medals</p>
+                <h3 className="font-display font-bold text-xl text-ice">Top Three Winners</h3>
+              </div>
+            </div>
+            <p className="text-sm font-body text-ice/50 mb-5">{symposiumInfo.awards.medalNote}</p>
+            <div className="flex flex-col gap-3">
+              {prizes.map(({ place, title, Icon, color, bg, border }) => (
+                <div key={place} className="flex items-center gap-4 p-4 rounded-sm"
+                  style={{ background: bg, border: `1px solid ${border}` }}>
+                  <Icon size={22} style={{ color }} className="flex-shrink-0" />
+                  <p className="font-body text-sm text-ice/60">
+                    <span className="text-ice font-semibold">{place} Place</span>
+                    <span className="mx-2 text-ice/25">·</span>
+                    <span>{title}</span>
+                  </p>
+                </div>
+              ))}
+            </div>
+          </motion.article>
+
+          <motion.article
+            variants={staggerFadeUp}
+            whileHover={{ y: -4 }}
+            transition={{ duration: 0.2 }}
+            className="card-glass h-full rounded-sm p-7 sm:p-8 flex flex-col"
+            style={{ borderColor: 'rgba(32,227,210,0.2)' }}
+          >
+            <div className="flex items-center gap-4 mb-7">
+              <div className="w-14 h-14 rounded-full flex items-center justify-center flex-shrink-0"
+                style={{ background: 'rgba(32,227,210,0.08)', border: '1px solid rgba(32,227,210,0.24)' }}>
+                <FileText size={25} style={{ color: '#20E3D2' }} />
+              </div>
+              <div>
+                <p className="font-body text-xs tracking-widest uppercase mb-1" style={{ color: '#20E3D2' }}>Participation</p>
+                <h3 className="font-display font-bold text-xl text-ice">Certificates</h3>
+              </div>
+            </div>
+            <div className="flex-1 flex flex-col items-center justify-center text-center rounded-sm p-8"
+              style={{ background: 'rgba(32,227,210,0.035)', border: '1px solid rgba(32,227,210,0.12)' }}>
+              <div className="w-20 h-24 flex items-center justify-center rounded-sm mb-5"
+                style={{ background: 'rgba(32,227,210,0.08)', border: '1px solid rgba(32,227,210,0.24)' }}>
+                <FileText size={38} style={{ color: '#20E3D2' }} />
+              </div>
+              <p className="font-display text-lg sm:text-xl font-bold text-ice leading-relaxed">
+                {symposiumInfo.awards.participationCertificate}
+              </p>
+            </div>
+          </motion.article>
+        </motion.div>
       </div>
     </section>
   )
@@ -471,7 +520,7 @@ function WhyAurixSection() {
   const features = [
     { title: 'Technical Depth', text: 'Explore structured competitive experiences across technology-focused event formats.', Icon: Cpu },
     { title: 'Creative Expression', text: 'Discover events designed for performance, creativity, entertainment and collaboration.', Icon: Sparkles },
-    { title: 'Recognition', text: 'Award and participation-recognition details will be shared when officially confirmed.', Icon: Award },
+    { title: 'Recognition', text: 'Top three winners receive medals, and every participant receives a participation certificate.', Icon: Award },
   ]
   return (
     <section className="relative py-24 overflow-hidden" style={{ background: '#0D1121' }}>
@@ -543,52 +592,6 @@ function ScheduleSection() {
           </p>
           <div className="text-center mt-5">
             <Link to="/schedule" className="btn-secondary py-2 px-6 text-xs">View Full Schedule</Link>
-          </div>
-        </ScrollRevealSection>
-      </div>
-    </section>
-  )
-}
-
-/* ── GALLERY PREVIEW ──────────────────────────────────────────────────── */
-function GalleryPreview() {
-  return (
-    <section className="relative py-24" style={{ background: '#080B16' }}>
-      <div className="absolute inset-0 bg-tech-grid opacity-20" />
-      <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <ScrollRevealSection variant="fade">
-          <div className="label-chip mb-8 mx-auto w-fit"><Image size={12} /> Gallery</div>
-        </ScrollRevealSection>
-        <ScrollRevealSection variant="up" delay={0.08}>
-          <h2 className="section-heading text-center mb-6">
-            Official <span className="text-gradient-aurora">Moments</span>
-          </h2>
-          <p className="text-center text-sm font-body text-ice/35 max-w-xl mx-auto mb-10">
-            Approved symposium photographs can be added here after the event. No historical images are represented as official.
-          </p>
-        </ScrollRevealSection>
-        <motion.div
-          className="grid grid-cols-2 md:grid-cols-4 gap-4"
-          variants={staggerContainer(0.1)}
-          initial="hidden"
-          whileInView="visible"
-          viewport={{ once: true, amount: 0.15 }}
-        >
-          {[0, 1, 2, 3].map((index) => (
-            <motion.div key={index} variants={staggerFadeUp}
-              className={`relative overflow-hidden rounded-sm border border-white/[0.08] bg-dark-600 aspect-[4/3]
-                ${index === 0 ? 'md:col-span-2 md:row-span-2 md:aspect-square' : ''}`}>
-              <div className="absolute inset-0 bg-tech-grid opacity-30" />
-              <div className="absolute inset-0 flex flex-col items-center justify-center">
-                <Image size={28} className="text-ice/15 mb-3" />
-                <p className="text-2xs font-body tracking-widest uppercase text-ice/25">Image Placeholder</p>
-              </div>
-            </motion.div>
-          ))}
-        </motion.div>
-        <ScrollRevealSection variant="up" delay={0.2}>
-          <div className="text-center mt-8">
-            <Link to="/gallery" className="btn-secondary py-2 px-6 text-xs">Open Gallery</Link>
           </div>
         </ScrollRevealSection>
       </div>

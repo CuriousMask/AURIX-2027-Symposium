@@ -48,6 +48,7 @@ export default function ScrollRevealSection({
     if (!el) return
 
     const target = staggerChildren ? el.querySelectorAll(staggerChildren) : el
+    let revealTween
     gsap.set(target, FROM[variant] ?? FROM.up)
 
     const st = ScrollTrigger.create({
@@ -55,7 +56,7 @@ export default function ScrollRevealSection({
       start:   'top 87%',
       once,
       onEnter: () => {
-        gsap.to(target, {
+        revealTween = gsap.to(target, {
           ...(TO[variant] ?? TO.up),
           delay,
           stagger: staggerChildren ? 0.1 : 0,
@@ -63,7 +64,10 @@ export default function ScrollRevealSection({
       },
     })
 
-    return () => st.kill()
+    return () => {
+      st.kill()
+      revealTween?.kill()
+    }
   }, [variant, delay, staggerChildren, once])
 
   return (

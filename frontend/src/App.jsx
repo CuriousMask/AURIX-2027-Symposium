@@ -12,7 +12,6 @@ const NonTechnicalPage    = lazy(() => import('./pages/NonTechnical'))
 const EventDetailsPage    = lazy(() => import('./pages/EventDetails'))
 const SchedulePage        = lazy(() => import('./pages/Schedule'))
 const ContactPage         = lazy(() => import('./pages/Contact'))
-const GalleryPage         = lazy(() => import('./pages/Gallery'))
 const LoginPage           = lazy(() => import('./pages/Login'))
 const SignupPage          = lazy(() => import('./pages/Signup'))
 const CompleteProfilePage = lazy(() => import('./pages/CompleteProfile'))
@@ -58,7 +57,6 @@ export default function App() {
 
                 {/* Supporting pages */}
                 <Route path="/schedule"                   element={<SchedulePage />} />
-                <Route path="/gallery"                    element={<GalleryPage />} />
                 <Route path="/contact"                    element={<ContactPage />} />
 
                 {/* Auth & registration */}

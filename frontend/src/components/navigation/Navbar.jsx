@@ -13,7 +13,6 @@ const NAV_LINKS = [
   { label: 'Technical',     path: '/technical',     special: 'tech' },
   { label: 'Non-Technical', path: '/non-technical', special: 'nt' },
   { label: 'Schedule',      path: '/schedule',      special: null },
-  { label: 'Gallery',       path: '/gallery',       special: null },
   { label: 'Contact',       path: '/contact',       special: null },
 ]
 
@@ -25,6 +24,7 @@ export default function Navbar() {
   const headerRef   = useRef(null)
   const prevY       = useRef(0)
   const hasRevealed = useRef(false)
+  const pendingMobileNavigationRef = useRef(null)
 
   const location = useLocation()
   const navigate = useNavigate()
@@ -33,6 +33,30 @@ export default function Navbar() {
 
   // ── Close mobile menu on route change ─────────────────────────────
   useEffect(() => { setMobileOpen(false) }, [location.pathname])
+
+  useEffect(() => {
+    const desktopBreakpoint = window.matchMedia('(min-width: 1024px)')
+    const closeOnDesktop = (event) => {
+      if (!event.matches) return
+      pendingMobileNavigationRef.current = null
+      setMobileOpen(false)
+    }
+
+    closeOnDesktop(desktopBreakpoint)
+    desktopBreakpoint.addEventListener('change', closeOnDesktop)
+    return () => desktopBreakpoint.removeEventListener('change', closeOnDesktop)
+  }, [])
+
+  useEffect(() => {
+    if (!mobileOpen) return
+    const closeOnEscape = (event) => {
+      if (event.key !== 'Escape') return
+      pendingMobileNavigationRef.current = null
+      setMobileOpen(false)
+    }
+    window.addEventListener('keydown', closeOnEscape)
+    return () => window.removeEventListener('keydown', closeOnEscape)
+  }, [mobileOpen])
 
   // ── GSAP entrance reveal (fires once) ─────────────────────────────
   useEffect(() => {
@@ -83,6 +107,33 @@ export default function Navbar() {
       e.preventDefault()
       switchDimension(target, () => navigate(path))
     }
+  }
+
+  const handleMobileNavClick = (e, path, special) => {
+    if (e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) {
+      pendingMobileNavigationRef.current = null
+      setMobileOpen(false)
+      return
+    }
+
+    const target = special === 'tech' ? 'technical' : 'non-technical'
+    if (special && dimension !== target) {
+      handleDimNav(e, path, special)
+      pendingMobileNavigationRef.current = null
+      setMobileOpen(false)
+      return
+    }
+
+    e.preventDefault()
+    pendingMobileNavigationRef.current = path
+    setMobileOpen(false)
+  }
+
+  const completeMobileNavigation = () => {
+    const path = pendingMobileNavigationRef.current
+    if (!path) return
+    pendingMobileNavigationRef.current = null
+    navigate(path)
   }
 
   return (
@@ -210,8 +261,11 @@ export default function Navbar() {
 
           {/* Mobile hamburger */}
           <button
-            onClick={() => setMobileOpen(v => !v)}
-            className="lg:hidden p-2 text-ice/60 hover:text-white transition-colors rounded-sm"
+            onClick={() => {
+              pendingMobileNavigationRef.current = null
+              setMobileOpen(v => !v)
+            }}
+            className="lg:hidden p-3 text-ice/60 hover:text-white transition-colors rounded-sm"
             aria-label={mobileOpen ? 'Close menu' : 'Open menu'}
             aria-expanded={mobileOpen}
             aria-controls="mobile-nav"
@@ -233,7 +287,7 @@ export default function Navbar() {
       </header>
 
       {/* Mobile menu */}
-      <AnimatePresence>
+      <AnimatePresence onExitComplete={completeMobileNavigation}>
         {mobileOpen && (
           <motion.div
             id="mobile-nav"
@@ -247,7 +301,10 @@ export default function Navbar() {
             {/* Backdrop */}
             <motion.div
               className="absolute inset-0 bg-obsidian/80 backdrop-blur-lg"
-              onClick={() => setMobileOpen(false)}
+              onClick={() => {
+                pendingMobileNavigationRef.current = null
+                setMobileOpen(false)
+              }}
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
               exit={{ opacity: 0 }}
@@ -274,10 +331,7 @@ export default function Navbar() {
                     <NavLink
                       to={path}
                       end={path === '/'}
-                      onClick={(e) => {
-                        handleDimNav(e, path, special)
-                        setMobileOpen(false)
-                      }}
+                      onClick={(e) => handleMobileNavClick(e, path, special)}
                       className={({ isActive }) =>
                         `flex items-center justify-between px-3 py-3 rounded-sm
                          font-body font-medium text-sm transition-all duration-200
@@ -301,7 +355,7 @@ export default function Navbar() {
                 style={{ borderTop: '1px solid rgba(255,255,255,0.06)' }}>
                 {isAuthenticated ? (
                   <>
-                    <Link to="/my-registrations" onClick={() => setMobileOpen(false)}
+                    <Link to="/my-registrations" onClick={(e) => handleMobileNavClick(e, '/my-registrations')}
                       className="text-center py-2.5 text-xs font-body rounded-sm
                                  border border-white/10 text-ice/60 hover:text-ice hover:border-white/20
                                  transition-all duration-200">
@@ -315,13 +369,13 @@ export default function Navbar() {
                   </>
                 ) : (
                   <>
-                    <Link to="/login" onClick={() => setMobileOpen(false)}
+                    <Link to="/login" onClick={(e) => handleMobileNavClick(e, '/login')}
                       className="text-center py-2.5 text-xs font-body rounded-sm
                                  border border-white/10 text-ice/60 hover:text-ice hover:border-white/20
                                  transition-all duration-200">
                       Login
                     </Link>
-                    <Link to="/register/technical" onClick={() => setMobileOpen(false)}
+                    <Link to="/register/technical" onClick={(e) => handleMobileNavClick(e, '/register/technical')}
                       className="text-center py-2.5 text-xs font-display font-semibold
                                  rounded-sm tracking-wide uppercase transition-all duration-200"
                       style={{
