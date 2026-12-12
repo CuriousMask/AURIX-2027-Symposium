@@ -85,7 +85,7 @@ export default function MyRegistrationsPage() {
         )}
 
         {error && (
-          <div className="card-glass p-6 rounded-sm text-center text-ice/50 font-body">{error}</div>
+          <div role="alert" className="card-glass p-6 rounded-sm text-center text-ice/50 font-body">{error}</div>
         )}
 
         {!loading && !error && registrations.length === 0 && (

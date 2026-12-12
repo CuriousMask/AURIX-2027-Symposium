@@ -125,7 +125,7 @@ export default function CompleteProfilePage() {
             {error && (
               <motion.div className="flex items-center gap-3 p-4 rounded-sm mb-6"
                 style={{ background: 'rgba(239,68,68,0.1)', border: '1px solid rgba(239,68,68,0.2)' }}
-                initial={{ opacity: 0, y: -10 }} animate={{ opacity: 1, y: 0 }}>
+                role="alert" initial={{ opacity: 0, y: -10 }} animate={{ opacity: 1, y: 0 }}>
                 <AlertCircle size={16} className="text-red-400 flex-shrink-0" />
                 <p className="text-red-400 text-sm font-body">{error}</p>
               </motion.div>

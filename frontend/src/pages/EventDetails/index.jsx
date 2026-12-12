@@ -213,20 +213,22 @@ export default function EventDetailsPage({ universe }) {
             {/* Register CTA */}
             <SectionReveal variant="right" delay={0.2}>
               <div className="flex flex-col gap-3">
-                {!isFun && (event.registrationOpen ? (
+                {!isFun && (
+                  <>
                   <Link
                     to={`/register/${universe}`}
                     state={{ eventId: event.id }}
                     className={isTech ? 'btn-primary' : 'btn-creative'}
                   >
-                    Register Now <ArrowRight size={16} />
+                    {event.registrationOpen ? 'Continue to Registration' : 'Preview Registration'} <ArrowRight size={16} />
                   </Link>
-                ) : (
-                  <div className="p-4 rounded-sm text-center border border-white/10">
-                    <Clock size={16} className="text-ice/30 mx-auto mb-2" />
-                    <p className="text-ice/40 text-xs font-body">Registration opens soon</p>
-                  </div>
-                ))}
+                  {!event.registrationOpen && (
+                    <p className="text-ice/35 text-xs font-body text-center">
+                      This opens a frontend preview; registration is not submitted or stored.
+                    </p>
+                  )}
+                  </>
+                )}
                 {isFun && (
                   <div className="p-4 rounded-sm text-center border border-white/10">
                     <Clock size={16} className="text-ice/30 mx-auto mb-2" />

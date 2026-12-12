@@ -78,7 +78,7 @@ export default function SignupPage() {
             {error && (
               <motion.div className="flex items-center gap-3 p-4 rounded-sm mb-6"
                 style={{ background: 'rgba(239,68,68,0.1)', border: '1px solid rgba(239,68,68,0.2)' }}
-                initial={{ opacity: 0, y: -10 }} animate={{ opacity: 1, y: 0 }}>
+                role="alert" initial={{ opacity: 0, y: -10 }} animate={{ opacity: 1, y: 0 }}>
                 <AlertCircle size={16} className="text-red-400 flex-shrink-0" />
                 <p className="text-red-400 text-sm font-body">{error}</p>
               </motion.div>
@@ -114,7 +114,8 @@ export default function SignupPage() {
                   />
                   <button type="button" onClick={() => setShowPass(v => !v)}
                     className="absolute right-3 top-1/2 -translate-y-1/2 transition-colors"
-                    style={{ color: 'rgba(244,245,250,0.3)' }}>
+                    style={{ color: 'rgba(244,245,250,0.3)' }}
+                    aria-label={showPass ? 'Hide password' : 'Show password'}>
                     {showPass ? <EyeOff size={16} /> : <Eye size={16} />}
                   </button>
                 </div>

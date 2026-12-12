@@ -10,7 +10,7 @@ import {
   Trophy, Medal, Award, FileText,
   Users,
   Clock, MapPin,
-  Star, Zap, Sparkles, Calendar,
+  Sparkles, Calendar,
 } from 'lucide-react'
 import ScrollRevealSection from '../../components/animations/ScrollRevealSection'
 import Countdown from '../../components/common/Countdown'
@@ -24,7 +24,6 @@ gsap.registerPlugin(ScrollTrigger)
 
 const TECH_ICONS    = { 'cpu': Cpu, 'code-2': Code2, 'database': Database, 'network': Network }
 const NONTECH_ICONS = { 'music': Music, 'mic-2': Mic2, 'palette': Palette, 'gamepad-2': Gamepad2, 'sparkles': Sparkles }
-const FUN_ICONS     = { star: Star, zap: Zap, sparkles: Sparkles }
 
 export default function HomePage() {
   const [showIntro, setShowIntro] = useState(() => !sessionStorage.getItem('aurix_intro_seen'))
@@ -672,38 +671,21 @@ function FunEventsSection() {
           </div>
         </ScrollRevealSection>
         <ScrollRevealSection variant="up" delay={0.08}>
-          <h2 className="section-heading text-center mb-3 text-gradient-creative">Pure. Fun.</h2>
-          <p className="text-center font-body mb-14 max-w-md mx-auto" style={{ color: 'rgba(244,245,250,0.35)' }}>
-            Fun event names and details will be announced when confirmed.
-          </p>
+          <h2 className="section-heading text-center mb-14 text-gradient-creative">Pure. Fun.</h2>
         </ScrollRevealSection>
         <motion.div className="grid grid-cols-1 sm:grid-cols-3 gap-6"
           variants={staggerContainer(0.15)} initial="hidden" whileInView="visible" viewport={{ once: true, amount: 0.2 }}>
-          {funEvents.map(ev => {
-            const Icon = FUN_ICONS[ev.icon] ?? Star
-            return (
-              <motion.div key={ev.id} variants={staggerFadeUp}
-                className="h-full"
-                whileHover={{ y: -4 }} transition={{ duration: 0.25 }}>
-                <Link to={`/fun/events/${ev.id}`}
-                  className="relative block h-full p-8 rounded-sm text-center overflow-hidden"
-                  style={{ background: 'rgba(255,255,255,0.02)', border: '1px solid rgba(224,57,155,0.13)' }}>
-                  {ev.image && <img src={ev.image} alt="" className="w-full aspect-video object-cover rounded-sm mb-5" />}
-                  <motion.div className="w-14 h-14 rounded-full flex items-center justify-center mx-auto mb-5"
-                    style={{ background: 'rgba(224,57,155,0.09)', border: '1px solid rgba(224,57,155,0.22)' }}
-                    whileHover={{ scale: 1.1, rotate: 10 }} transition={{ duration: 0.2 }}>
-                    <Icon size={22} style={{ color: '#E0399B' }} />
-                  </motion.div>
-                  <h3 className="font-display font-bold text-ice text-lg mb-2">{ev.title}</h3>
-                  <p className="text-sm font-body" style={{ color: 'rgba(244,245,250,0.35)' }}>{ev.description}</p>
-                  <span className="mt-5 inline-block px-3 py-1 rounded-full text-xs font-body"
-                    style={{ background: 'rgba(224,57,155,0.06)', border: '1px solid rgba(224,57,155,0.18)', color: 'rgba(224,57,155,0.5)' }}>
-                    Coming Soon
-                  </span>
-                </Link>
-              </motion.div>
-            )
-          })}
+          {funEvents.map(ev => (
+            <motion.div key={ev.id} variants={staggerFadeUp}
+              className="h-full"
+              whileHover={{ y: -4 }} transition={{ duration: 0.25 }}>
+              <Link to={`/fun/events/${ev.id}`}
+                className="relative flex h-full min-h-[8rem] items-center justify-center overflow-hidden rounded-sm p-8 text-center"
+                style={{ background: 'rgba(255,255,255,0.02)', border: '1px solid rgba(224,57,155,0.13)' }}>
+                <h3 className="font-display font-bold text-ice text-lg">{ev.title}</h3>
+              </Link>
+            </motion.div>
+          ))}
         </motion.div>
       </div>
     </section>

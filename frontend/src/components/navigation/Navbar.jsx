@@ -245,7 +245,7 @@ export default function Navbar() {
                              transition-all duration-200">
                   Login
                 </Link>
-                <Link to="/register/technical"
+                <Link to="/register"
                   className="px-4 py-1.5 text-xs font-display font-semibold rounded-sm
                              tracking-wide uppercase transition-all duration-200"
                   style={{
@@ -375,7 +375,7 @@ export default function Navbar() {
                                  transition-all duration-200">
                       Login
                     </Link>
-                    <Link to="/register/technical" onClick={(e) => handleMobileNavClick(e, '/register/technical')}
+                    <Link to="/register" onClick={(e) => handleMobileNavClick(e, '/register')}
                       className="text-center py-2.5 text-xs font-display font-semibold
                                  rounded-sm tracking-wide uppercase transition-all duration-200"
                       style={{
