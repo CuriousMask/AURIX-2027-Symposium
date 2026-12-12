@@ -13,9 +13,8 @@ New Prince Shri Bhavani Arts and Science College
 AURIX 2027 is a premium, cinematic symposium website featuring:
 - Two distinct visual universes (Technical and Non-Technical)
 - Cinematic intro and dimension-shift transitions
-- Functional student registration with JWT authentication
-- MySQL-backed backend (Spring Boot)
-- Excel report generation (Apache POI)
+- Frontend registration and authentication interfaces
+- Registration review is a frontend preview; no backend is included in this workspace
 
 ---
 
@@ -30,12 +29,9 @@ npm run dev
 ```
 Opens at: http://localhost:5173
 
-### Backend (Phase 7)
+### Backend
 
-```powershell
-cd backend
-./mvnw spring-boot:run
-```
+The backend is planned but is not present in this workspace. The frontend API proxy targets `http://localhost:8080` for future integration.
 
 ---
 
@@ -44,7 +40,7 @@ cd backend
 ```
 Symposium/
 ├── frontend/          React + Vite
-├── backend/           Spring Boot + MySQL (Phase 7)
+├── backend/           Planned; not present
 ├── PROJECT_STATUS.md  Development progress
 └── README.md
 ```
@@ -61,10 +57,8 @@ Symposium/
 | Routing | React Router 6 |
 | HTTP | Axios |
 | Icons | Lucide React |
-| Backend | Java 17, Spring Boot 3 |
-| Auth | Spring Security + JWT |
-| Database | MySQL 8 |
-| Reports | Apache POI |
+| Backend | Planned; not present in this workspace |
+| Auth / database / reports | Not connected or verified |
 
 ---
 
@@ -107,12 +101,14 @@ All event data lives in `frontend/src/data/events.js`. Update this file when eve
 | `/technical/events/:eventId` | Technical Event Details |
 | `/non-technical` | Non-Technical Universe |
 | `/non-technical/events/:eventId` | Non-Technical Event Details |
+| `/fun/events/:eventId` | Fun Event Details |
 | `/schedule` | Schedule |
-| `/gallery` | Gallery |
 | `/contact` | Contact & Venue |
-| `/register/technical` | Technical Registration |
-| `/register/non-technical` | Non-Technical Registration |
+| `/register` | Registration preview for all configured events |
+| `/register/:universe` | Legacy registration preview routes |
 | `/login` | Participant Login |
+| `/signup` | Participant Signup |
+| `/complete-profile` | Profile completion |
 | `/my-registrations` | Participant Dashboard |
 
 ---
