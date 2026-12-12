@@ -4,7 +4,7 @@ import { motion } from 'framer-motion'
 import { ArrowRight, Cpu, Code2, Database, Network } from 'lucide-react'
 import SectionReveal from '../../components/animations/SectionReveal'
 import { staggerContainer, staggerFadeUp } from '../../components/animations/motionVariants'
-import { technicalEvents } from '../../data/events'
+import { technicalEvents, symposiumInfo } from '../../data/events'
 import { useDimension } from '../../context/DimensionContext'
 
 const icons = { 'cpu': Cpu, 'code-2': Code2, 'database': Database, 'network': Network }
@@ -61,8 +61,8 @@ export default function TechnicalPage() {
           </SectionReveal>
           <SectionReveal variant="left" delay={0.2}>
             <p className="text-ice/50 font-body max-w-lg leading-relaxed mb-8">
-              Four competitive events that test your technical depth, problem-solving precision,
-              and engineering creativity. This is where technology meets talent.
+              {technicalEvents.length} technical event slots are configured. Official names, descriptions,
+              rules and eligibility details will be added when confirmed.
             </p>
           </SectionReveal>
           <SectionReveal variant="left" delay={0.3}>
@@ -108,6 +108,7 @@ export default function TechnicalPage() {
                       borderColor: `${event.accent}20`,
                     }}
                   >
+                    {event.image && <img src={event.image} alt="" className="w-full aspect-video object-cover rounded-sm mb-6" />}
                     {/* Animated border glow on hover */}
                     <div className="absolute inset-0 opacity-0 group-hover:opacity-100 transition-opacity duration-300 pointer-events-none rounded-sm"
                       style={{ boxShadow: `inset 0 0 0 1px ${event.accent}40` }} />
@@ -173,8 +174,7 @@ export default function TechnicalPage() {
               Ready to <span className="text-gradient-blue">Compete?</span>
             </h2>
             <p className="text-ice/50 font-body mb-8">
-              Register now and secure your spot in the Technical Universe.
-              Only students of New Prince Shri Bhavani Arts and Science College are eligible.
+              Registration is currently a frontend preview. {symposiumInfo.eligibility}
             </p>
             <div className="flex flex-wrap justify-center gap-4">
               <Link to="/register/technical" className="btn-primary">Register — Technical</Link>

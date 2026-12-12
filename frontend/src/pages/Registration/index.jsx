@@ -4,7 +4,7 @@ import { motion, AnimatePresence } from 'framer-motion'
 import { Users, User, CheckCircle, AlertCircle, ArrowRight, Plus, Minus } from 'lucide-react'
 import SectionReveal from '../../components/animations/SectionReveal'
 import { useDimension } from '../../context/DimensionContext'
-import { technicalEvents, nonTechnicalEvents } from '../../data/events'
+import { technicalEvents, nonTechnicalEvents, symposiumInfo } from '../../data/events'
 
 export default function RegistrationPage() {
   const { universe }  = useParams()
@@ -43,7 +43,7 @@ export default function RegistrationPage() {
     setError('')
     setLoading(true)
 
-    if (!/^\\d{10}$/.test(student.phone)) {
+    if (!/^\d{10}$/.test(student.phone)) {
       setError('Phone number must be exactly 10 digits.')
       setLoading(false)
       return
@@ -91,10 +91,10 @@ export default function RegistrationPage() {
           </div>
           <h1 className="section-heading mb-2">
             Register for<br />
-            <span style={{ color: accent }}>AURIX 2027</span>
+            <span style={{ color: accent }}>{symposiumInfo.title}</span>
           </h1>
           <p className="text-ice/40 font-body mb-10">
-            Only students of New Prince Shri Bhavani Arts and Science College may register.
+            {symposiumInfo.eligibility}
           </p>
         </SectionReveal>
 
@@ -296,7 +296,7 @@ export default function RegistrationPage() {
             </button>
 
             <p className="text-ice/25 text-xs font-body text-center">
-              By registering you agree to the event rules. All participants receive certificates.
+              {symposiumInfo.awards.participationCertificate}
             </p>
           </form>
         )}

@@ -2,7 +2,7 @@ import React, { useEffect } from 'react'
 import { useParams, Link, useNavigate } from 'react-router-dom'
 import { ArrowLeft, ArrowRight, Users, Trophy, Clock, AlertCircle, Gamepad2 } from 'lucide-react'
 import SectionReveal from '../../components/animations/SectionReveal'
-import { getTechnicalEventById, getNonTechnicalEventById } from '../../data/events'
+import { getTechnicalEventById, getNonTechnicalEventById, getFunEventById } from '../../data/events'
 import { useDimension } from '../../context/DimensionContext'
 
 export default function EventDetailsPage({ universe }) {
@@ -10,15 +10,19 @@ export default function EventDetailsPage({ universe }) {
   const navigate    = useNavigate()
   const { setDimension } = useDimension()
 
+  const isFun = universe === 'fun'
   const event = universe === 'technical'
     ? getTechnicalEventById(eventId)
-    : getNonTechnicalEventById(eventId)
+    : isFun
+      ? getFunEventById(eventId)
+      : getNonTechnicalEventById(eventId)
 
   useEffect(() => {
-    setDimension(universe)
-  }, [universe, setDimension])
+    setDimension(isFun ? 'neutral' : universe)
+  }, [universe, isFun, setDimension])
 
   const isTech = universe === 'technical'
+  const eventCategory = isTech ? 'Technical' : isFun ? 'Fun' : 'Non-Technical'
   const accent = isTech ? '#1677FF' : (event?.accent ?? '#E0399B')
 
   if (!event) {
@@ -26,7 +30,7 @@ export default function EventDetailsPage({ universe }) {
       <div className="pt-24 min-h-screen flex items-center justify-center">
         <div className="text-center">
           <p className="text-ice/50 font-body mb-4">Event not found.</p>
-          <Link to={isTech ? '/technical' : '/non-technical'} className="btn-secondary">
+          <Link to={isTech ? '/technical' : isFun ? '/' : '/non-technical'} className="btn-secondary">
             ← Back
           </Link>
         </div>
@@ -42,7 +46,7 @@ export default function EventDetailsPage({ universe }) {
           onClick={() => navigate(-1)}
           className="flex items-center gap-2 text-sm font-body text-ice/40 hover:text-ice transition-colors"
         >
-          <ArrowLeft size={14} /> Back to {isTech ? 'Technical' : 'Non-Technical'} Universe
+          <ArrowLeft size={14} /> Back to {isFun ? 'Fun Events' : `${eventCategory} Universe`}
         </button>
       </div>
 
@@ -59,7 +63,7 @@ export default function EventDetailsPage({ universe }) {
             <div className="inline-flex items-center gap-2 px-3 py-1 rounded-sm text-xs font-body
                             font-medium tracking-widest uppercase mb-6"
               style={{ border: `1px solid ${accent}40`, color: accent, background: `${accent}08` }}>
-              {isTech ? 'Technical' : 'Non-Technical'} · Event
+              {eventCategory} · Event
             </div>
           </SectionReveal>
           <SectionReveal variant="left" delay={0.1}>
@@ -67,6 +71,13 @@ export default function EventDetailsPage({ universe }) {
               {event.title}
             </h1>
             <p className="text-ice/60 font-body text-lg mb-8">{event.tagline}</p>
+            {event.image && (
+              <img
+                src={event.image}
+                alt={`${event.title} event`}
+                className="w-full max-w-3xl aspect-video object-cover rounded-sm"
+              />
+            )}
           </SectionReveal>
         </div>
       </section>
@@ -108,9 +119,27 @@ export default function EventDetailsPage({ universe }) {
               </div>
             </SectionReveal>
 
+            {/* Eligibility */}
+            <SectionReveal variant="up" delay={0.15}>
+              <div className="card-glass p-8 rounded-sm">
+                <h2 className="font-display font-bold text-xl text-ice mb-4">Eligibility</h2>
+                <p className="text-ice/60 font-body leading-relaxed">{event.eligibility}</p>
+              </div>
+            </SectionReveal>
+
+            {/* Registration instructions */}
+            {!event.isEsports && (
+              <SectionReveal variant="up" delay={0.2}>
+                <div className="card-glass p-8 rounded-sm">
+                  <h2 className="font-display font-bold text-xl text-ice mb-4">Registration Instructions</h2>
+                  <p className="text-ice/60 font-body leading-relaxed">{event.registrationInstructions}</p>
+                </div>
+              </SectionReveal>
+            )}
+
             {/* Esports special note */}
             {event.isEsports && (
-              <SectionReveal variant="up" delay={0.2}>
+              <SectionReveal variant="up" delay={0.25}>
                 <div className="p-6 rounded-sm"
                   style={{ background: 'rgba(255,107,107,0.05)', border: '1px solid rgba(255,107,107,0.2)' }}>
                   <div className="flex items-start gap-3">
@@ -118,7 +147,7 @@ export default function EventDetailsPage({ universe }) {
                     <div>
                       <h3 className="font-display font-semibold text-coral mb-2">Esports Registration Note</h3>
                       <p className="text-ice/60 font-body text-sm leading-relaxed">
-                        {event.esportsNote}
+                        {event.registrationInstructions}
                       </p>
                       <p className="text-ice/40 font-body text-xs mt-2">
                         Entry Fee: {event.entryFee === 'TBD' ? 'To Be Announced' : event.entryFee}
@@ -141,6 +170,7 @@ export default function EventDetailsPage({ universe }) {
                 <div className="flex flex-col gap-4">
                   {[
                     { icon: Users, label: 'Participation', value: event.participationType === 'TBD' ? 'TBD' : event.participationType },
+                    { icon: Trophy, label: 'Entry Fee', value: event.entryFee === 'TBD' ? 'To Be Announced' : event.entryFee },
                     {
                       icon: Users,
                       label: 'Team Size',
@@ -148,9 +178,9 @@ export default function EventDetailsPage({ universe }) {
                         ? `${event.teamSize.min}–${event.teamSize.max} members`
                         : 'TBD',
                     },
-                    { icon: Trophy, label: '1st Prize', value: event.prize?.first ?? 'Gold Medal' },
-                    { icon: Trophy, label: '2nd Prize', value: event.prize?.second ?? 'Silver Medal' },
-                    { icon: Trophy, label: '3rd Prize', value: event.prize?.third ?? 'Bronze Medal' },
+                    { icon: Trophy, label: '1st Prize', value: event.prize?.first ?? 'To Be Announced' },
+                    { icon: Trophy, label: '2nd Prize', value: event.prize?.second ?? 'To Be Announced' },
+                    { icon: Trophy, label: '3rd Prize', value: event.prize?.third ?? 'To Be Announced' },
                   ].map(({ icon: Icon, label, value }) => (
                     <div key={label} className="flex items-start gap-3">
                       <Icon size={14} style={{ color: accent }} className="mt-0.5 flex-shrink-0" />
@@ -183,7 +213,7 @@ export default function EventDetailsPage({ universe }) {
             {/* Register CTA */}
             <SectionReveal variant="right" delay={0.2}>
               <div className="flex flex-col gap-3">
-                {event.registrationOpen ? (
+                {!isFun && (event.registrationOpen ? (
                   <Link
                     to={`/register/${universe}`}
                     state={{ eventId: event.id }}
@@ -196,12 +226,18 @@ export default function EventDetailsPage({ universe }) {
                     <Clock size={16} className="text-ice/30 mx-auto mb-2" />
                     <p className="text-ice/40 text-xs font-body">Registration opens soon</p>
                   </div>
+                ))}
+                {isFun && (
+                  <div className="p-4 rounded-sm text-center border border-white/10">
+                    <Clock size={16} className="text-ice/30 mx-auto mb-2" />
+                    <p className="text-ice/40 text-xs font-body">Event information will be announced soon</p>
+                  </div>
                 )}
                 <Link
-                  to={isTech ? '/technical' : '/non-technical'}
+                  to={isTech ? '/technical' : isFun ? '/' : '/non-technical'}
                   className="btn-secondary text-xs text-center"
                 >
-                  ← All Events
+                  ← {isFun ? 'Home' : 'All Events'}
                 </Link>
               </div>
             </SectionReveal>

@@ -1,6 +1,7 @@
 import React, { useState, useEffect } from 'react'
+import { symposiumInfo } from '../../data/events'
 
-const EVENT_DATE = new Date('2027-01-30T00:00:00')
+const EVENT_DATE = new Date(symposiumInfo.eventDate.iso)
 
 function getTimeLeft() {
   const now  = new Date()

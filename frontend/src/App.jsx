@@ -53,6 +53,8 @@ export default function App() {
                 <Route path="/non-technical"              element={<NonTechnicalPage />} />
                 <Route path="/non-technical/events/:eventId"
                   element={<EventDetailsPage universe="non-technical" />} />
+                <Route path="/fun/events/:eventId"
+                  element={<EventDetailsPage universe="fun" />} />
 
                 {/* Supporting pages */}
                 <Route path="/schedule"                   element={<SchedulePage />} />

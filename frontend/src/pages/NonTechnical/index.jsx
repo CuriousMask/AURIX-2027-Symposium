@@ -58,8 +58,7 @@ export default function NonTechnicalPage() {
           </SectionReveal>
           <SectionReveal variant="left" delay={0.2}>
             <p className="text-ice/50 font-body max-w-lg leading-relaxed mb-8">
-              Five events designed for the artist, the performer, the gamer, and the creator.
-              Show what you're made of beyond the screen.
+              Four non-technical events, including Esports. Event details will be announced soon.
             </p>
           </SectionReveal>
           <SectionReveal variant="left" delay={0.3}>
@@ -91,6 +90,9 @@ export default function NonTechnicalPage() {
                     border: '1px solid rgba(255,107,107,0.25)',
                   }}
                 >
+                {event.image && (
+                  <img src={event.image} alt="" className="relative z-10 w-full aspect-video object-cover rounded-sm mb-6" />
+                )}
                   <div className="absolute inset-0 opacity-5"
                     style={{
                       backgroundImage: 'repeating-linear-gradient(45deg, #FF6B6B 0, #FF6B6B 1px, transparent 0, transparent 50%)',
@@ -136,7 +138,7 @@ export default function NonTechnicalPage() {
             >
               {nonTechnicalEvents.filter(e => !e.isEsports).map((event, i) => {
                 const Icon = icons[event.icon] ?? Music
-                const heights = ['sm:h-64', 'sm:h-72', 'sm:h-64', 'sm:h-72']
+                const heights = ['sm:h-64', 'sm:h-72', 'sm:h-64']
                 return (
                   <motion.div key={event.id} variants={staggerFadeUp}>
                     <Link
@@ -147,6 +149,9 @@ export default function NonTechnicalPage() {
                         border: `1px solid ${event.accent}25`,
                       }}
                     >
+                      {event.image && (
+                        <img src={event.image} alt="" className="w-full aspect-video object-cover rounded-sm mb-5" />
+                      )}
                       {/* Morphing blob */}
                       <motion.div
                         className="absolute -bottom-8 -right-8 w-32 h-32 rounded-full opacity-20"

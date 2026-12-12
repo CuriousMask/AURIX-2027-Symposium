@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom'
 import { ArrowRight } from 'lucide-react'
 import SectionReveal from '../../components/animations/SectionReveal'
 import PortalScene from '../../components/portal/PortalScene'
+import { symposiumInfo } from '../../data/events'
 import { useDimension } from '../../context/DimensionContext'
 
 export default function AboutPage() {
@@ -29,9 +30,9 @@ export default function AboutPage() {
           </SectionReveal>
           <SectionReveal variant="left" delay={0.2}>
             <p className="text-ice/60 font-body leading-relaxed max-w-xl">
-              AURIX 2027 is the annual symposium of the Department of Computer Science,
-              New Prince Shri Bhavani Arts and Science College. A celebration of technology,
-              creativity, and talent — held on 30 January 2027.
+              {symposiumInfo.title} is hosted by {symposiumInfo.department},
+              {` ${symposiumInfo.college}`}. A celebration of technology,
+              creativity, and talent — held on {symposiumInfo.eventDate.label}.
             </p>
           </SectionReveal>
         </div>
@@ -64,9 +65,9 @@ export default function AboutPage() {
 
         <div className="mt-16 grid sm:grid-cols-3 gap-6">
           {[
-            { label: 'Date', value: '30 January 2027' },
-            { label: 'College', value: 'New Prince Shri Bhavani Arts and Science College' },
-            { label: 'Department', value: 'Computer Science' },
+            { label: 'Date', value: symposiumInfo.eventDate.label },
+            { label: 'College', value: symposiumInfo.college },
+            { label: 'Department', value: symposiumInfo.department },
           ].map(({ label, value }) => (
             <SectionReveal key={label} variant="up">
               <div className="card-glass p-6 rounded-sm">

@@ -1,9 +1,11 @@
 /**
- * AURIX 2027 — Centralized Event Data
- *
- * All event information lives here. Update this file when details are finalized.
- * "coming_soon" flag controls what is displayed to users.
+ * AURIX 2027 — Centralized, editable content.
+ * Replace only placeholder values when official information is approved.
  */
+
+const pendingText = 'Details will be announced soon.'
+const pendingPrize = () => ({ first: 'TBD', second: 'TBD', third: 'TBD' })
+const esportsRegistrationInstructions = 'Participants must register for the event and pay the entry fee directly to the symposium head.'
 
 // ─── Technical Events ──────────────────────────────────────────────────────────
 export const technicalEvents = [
@@ -11,25 +13,25 @@ export const technicalEvents = [
     id: 'tech-01',
     slug: 'tech-01',
     universe: 'technical',
-    title: 'Technical Event 1',           // TODO: Replace with actual event name
+    title: 'Technical Event 1',           // PLACEHOLDER: replace with official event name
     shortTitle: 'Event 01',
-    tagline: 'Details will be announced soon.',
-    description: 'Details will be announced soon.',
-    longDescription: 'Details will be announced soon. Stay tuned for updates.',
-    about: 'Details will be announced soon.',
-    rules: [],                              // TODO: Populate with actual rules
+    tagline: pendingText,
+    description: pendingText,
+    longDescription: pendingText,
+    about: pendingText,
+    rules: [],
+    eligibility: pendingText,
+    registrationInstructions: pendingText,
+    image: null,
     participationType: 'TBD',              // 'individual' | 'team' | 'both'
     teamSize: { min: null, max: null },    // TODO: Set per event
+    entryFee: 'TBD',
     coordinator: {
       name: 'TBD',
       phone: 'TBD',
       email: 'TBD',
     },
-    prize: {
-      first: 'Gold Medal',
-      second: 'Silver Medal',
-      third: 'Bronze Medal',
-    },
+    prize: pendingPrize(),
     registrationOpen: false,
     coming_soon: true,
     icon: 'cpu',                           // lucide icon name hint
@@ -41,15 +43,19 @@ export const technicalEvents = [
     universe: 'technical',
     title: 'Technical Event 2',
     shortTitle: 'Event 02',
-    tagline: 'Details will be announced soon.',
-    description: 'Details will be announced soon.',
-    longDescription: 'Details will be announced soon. Stay tuned for updates.',
-    about: 'Details will be announced soon.',
+    tagline: pendingText,
+    description: pendingText,
+    longDescription: pendingText,
+    about: pendingText,
     rules: [],
+    eligibility: pendingText,
+    registrationInstructions: pendingText,
+    image: null,
     participationType: 'TBD',
     teamSize: { min: null, max: null },
+    entryFee: 'TBD',
     coordinator: { name: 'TBD', phone: 'TBD', email: 'TBD' },
-    prize: { first: 'Gold Medal', second: 'Silver Medal', third: 'Bronze Medal' },
+    prize: pendingPrize(),
     registrationOpen: false,
     coming_soon: true,
     icon: 'code-2',
@@ -61,15 +67,19 @@ export const technicalEvents = [
     universe: 'technical',
     title: 'Technical Event 3',
     shortTitle: 'Event 03',
-    tagline: 'Details will be announced soon.',
-    description: 'Details will be announced soon.',
-    longDescription: 'Details will be announced soon. Stay tuned for updates.',
-    about: 'Details will be announced soon.',
+    tagline: pendingText,
+    description: pendingText,
+    longDescription: pendingText,
+    about: pendingText,
     rules: [],
+    eligibility: pendingText,
+    registrationInstructions: pendingText,
+    image: null,
     participationType: 'TBD',
     teamSize: { min: null, max: null },
+    entryFee: 'TBD',
     coordinator: { name: 'TBD', phone: 'TBD', email: 'TBD' },
-    prize: { first: 'Gold Medal', second: 'Silver Medal', third: 'Bronze Medal' },
+    prize: pendingPrize(),
     registrationOpen: false,
     coming_soon: true,
     icon: 'database',
@@ -81,15 +91,19 @@ export const technicalEvents = [
     universe: 'technical',
     title: 'Technical Event 4',
     shortTitle: 'Event 04',
-    tagline: 'Details will be announced soon.',
-    description: 'Details will be announced soon.',
-    longDescription: 'Details will be announced soon. Stay tuned for updates.',
-    about: 'Details will be announced soon.',
+    tagline: pendingText,
+    description: pendingText,
+    longDescription: pendingText,
+    about: pendingText,
     rules: [],
+    eligibility: pendingText,
+    registrationInstructions: pendingText,
+    image: null,
     participationType: 'TBD',
     teamSize: { min: null, max: null },
+    entryFee: 'TBD',
     coordinator: { name: 'TBD', phone: 'TBD', email: 'TBD' },
-    prize: { first: 'Gold Medal', second: 'Silver Medal', third: 'Bronze Medal' },
+    prize: pendingPrize(),
     registrationOpen: false,
     coming_soon: true,
     icon: 'network',
@@ -105,15 +119,19 @@ export const nonTechnicalEvents = [
     universe: 'non-technical',
     title: 'Non-Technical Event 1',
     shortTitle: 'Event 01',
-    tagline: 'Details will be announced soon.',
-    description: 'Details will be announced soon.',
-    longDescription: 'Details will be announced soon. Stay tuned for updates.',
-    about: 'Details will be announced soon.',
+    tagline: pendingText,
+    description: pendingText,
+    longDescription: pendingText,
+    about: pendingText,
     rules: [],
+    eligibility: pendingText,
+    registrationInstructions: pendingText,
+    image: null,
     participationType: 'TBD',
     teamSize: { min: null, max: null },
+    entryFee: 'TBD',
     coordinator: { name: 'TBD', phone: 'TBD', email: 'TBD' },
-    prize: { first: 'Gold Medal', second: 'Silver Medal', third: 'Bronze Medal' },
+    prize: pendingPrize(),
     registrationOpen: false,
     coming_soon: true,
     icon: 'music',
@@ -126,15 +144,19 @@ export const nonTechnicalEvents = [
     universe: 'non-technical',
     title: 'Non-Technical Event 2',
     shortTitle: 'Event 02',
-    tagline: 'Details will be announced soon.',
-    description: 'Details will be announced soon.',
-    longDescription: 'Details will be announced soon. Stay tuned for updates.',
-    about: 'Details will be announced soon.',
+    tagline: pendingText,
+    description: pendingText,
+    longDescription: pendingText,
+    about: pendingText,
     rules: [],
+    eligibility: pendingText,
+    registrationInstructions: pendingText,
+    image: null,
     participationType: 'TBD',
     teamSize: { min: null, max: null },
+    entryFee: 'TBD',
     coordinator: { name: 'TBD', phone: 'TBD', email: 'TBD' },
-    prize: { first: 'Gold Medal', second: 'Silver Medal', third: 'Bronze Medal' },
+    prize: pendingPrize(),
     registrationOpen: false,
     coming_soon: true,
     icon: 'mic-2',
@@ -147,39 +169,22 @@ export const nonTechnicalEvents = [
     universe: 'non-technical',
     title: 'Non-Technical Event 3',
     shortTitle: 'Event 03',
-    tagline: 'Details will be announced soon.',
-    description: 'Details will be announced soon.',
-    longDescription: 'Details will be announced soon. Stay tuned for updates.',
-    about: 'Details will be announced soon.',
+    tagline: pendingText,
+    description: pendingText,
+    longDescription: pendingText,
+    about: pendingText,
     rules: [],
+    eligibility: pendingText,
+    registrationInstructions: pendingText,
+    image: null,
     participationType: 'TBD',
     teamSize: { min: null, max: null },
+    entryFee: 'TBD',
     coordinator: { name: 'TBD', phone: 'TBD', email: 'TBD' },
-    prize: { first: 'Gold Medal', second: 'Silver Medal', third: 'Bronze Medal' },
+    prize: pendingPrize(),
     registrationOpen: false,
     coming_soon: true,
     icon: 'palette',
-    accent: '#9B4FD4',
-    isEsports: false,
-  },
-  {
-    id: 'nontech-04',
-    slug: 'nontech-04',
-    universe: 'non-technical',
-    title: 'Non-Technical Event 4',
-    shortTitle: 'Event 04',
-    tagline: 'Details will be announced soon.',
-    description: 'Details will be announced soon.',
-    longDescription: 'Details will be announced soon. Stay tuned for updates.',
-    about: 'Details will be announced soon.',
-    rules: [],
-    participationType: 'TBD',
-    teamSize: { min: null, max: null },
-    coordinator: { name: 'TBD', phone: 'TBD', email: 'TBD' },
-    prize: { first: 'Gold Medal', second: 'Silver Medal', third: 'Bronze Medal' },
-    registrationOpen: false,
-    coming_soon: true,
-    icon: 'sparkles',
     accent: '#9B4FD4',
     isEsports: false,
   },
@@ -189,20 +194,23 @@ export const nonTechnicalEvents = [
     universe: 'non-technical',
     title: 'Esports',
     shortTitle: 'Esports',
-    tagline: 'Game. Compete. Conquer.',
-    description: 'The ultimate gaming showdown — register and pay entry fee directly to the Symposium Head.',
-    longDescription: 'Compete in an electrifying esports tournament at AURIX 2027. Register and pay the entry fee directly to the Symposium Head. Payment confirmation is handled offline.',
-    about: 'An electrifying competitive gaming tournament that brings together the best gamers on campus.',
-    rules: [],                              // TODO: Populate with actual game rules
+    tagline: pendingText,
+    description: pendingText,
+    longDescription: pendingText,
+    about: pendingText,
+    rules: [],
+    eligibility: pendingText,
+    registrationInstructions: esportsRegistrationInstructions,
+    image: null,
     participationType: 'team',
     teamSize: { min: null, max: null },    // TODO: Set esports team size
+    entryFee: 'TBD',
     coordinator: { name: 'TBD', phone: 'TBD', email: 'TBD' },
-    prize: { first: 'Gold Medal', second: 'Silver Medal', third: 'Bronze Medal' },
+    prize: pendingPrize(),
     registrationOpen: false,
-    coming_soon: false,
+    coming_soon: true,
     isEsports: true,
-    esportsNote: 'Register and pay the entry fee directly to the Symposium Head.',
-    entryFee: 'TBD',                       // TODO: Confirm entry fee
+    esportsNote: esportsRegistrationInstructions,
     icon: 'gamepad-2',
     accent: '#FF6B6B',
   },
@@ -212,90 +220,152 @@ export const nonTechnicalEvents = [
 export const funEvents = [
   {
     id: 'fun-01',
-    title: 'Fun Event 1',                  // TODO: Replace with actual event name
-    description: 'Details will be announced soon.',
+    slug: 'fun-01',
+    universe: 'fun',
+    title: 'Fun Event 1',                  // PLACEHOLDER: replace with official event name
+    shortTitle: 'Event 01',
+    description: pendingText,
+    tagline: pendingText,
+    longDescription: pendingText,
+    about: pendingText,
+    rules: [],
+    eligibility: pendingText,
+    registrationInstructions: pendingText,
+    image: null,
+    participationType: 'TBD',
+    teamSize: { min: null, max: null },
+    entryFee: 'TBD',
+    coordinator: { name: 'TBD', phone: 'TBD', email: 'TBD' },
+    prize: pendingPrize(),
+    accent: '#E0399B',
     icon: 'star',
+    registrationOpen: false,
     coming_soon: true,
   },
   {
     id: 'fun-02',
+    slug: 'fun-02',
+    universe: 'fun',
     title: 'Fun Event 2',
-    description: 'Details will be announced soon.',
+    shortTitle: 'Event 02',
+    description: pendingText,
+    tagline: pendingText,
+    longDescription: pendingText,
+    about: pendingText,
+    rules: [],
+    eligibility: pendingText,
+    registrationInstructions: pendingText,
+    image: null,
+    participationType: 'TBD',
+    teamSize: { min: null, max: null },
+    entryFee: 'TBD',
+    coordinator: { name: 'TBD', phone: 'TBD', email: 'TBD' },
+    prize: pendingPrize(),
+    accent: '#9B4FD4',
     icon: 'zap',
+    registrationOpen: false,
     coming_soon: true,
   },
   {
     id: 'fun-03',
+    slug: 'fun-03',
+    universe: 'fun',
     title: 'Fun Event 3',
-    description: 'Details will be announced soon.',
+    shortTitle: 'Event 03',
+    description: pendingText,
+    tagline: pendingText,
+    longDescription: pendingText,
+    about: pendingText,
+    rules: [],
+    eligibility: pendingText,
+    registrationInstructions: pendingText,
+    image: null,
+    participationType: 'TBD',
+    teamSize: { min: null, max: null },
+    entryFee: 'TBD',
+    coordinator: { name: 'TBD', phone: 'TBD', email: 'TBD' },
+    prize: pendingPrize(),
+    accent: '#E0399B',
     icon: 'sparkles',
+    registrationOpen: false,
     coming_soon: true,
   },
 ]
 
-// ─── Chief Guest ───────────────────────────────────────────────────────────────
-export const chiefGuest = {
-  name: 'TBD',                             // TODO: Replace with actual name
-  designation: 'TBD',                      // TODO: Replace with actual designation
-  organization: 'TBD',                     // TODO: Replace with actual organization
-  bio: 'Details will be announced soon.',
-  photo: null,                             // TODO: Set to image path when available
-}
-
-// ─── Schedule ──────────────────────────────────────────────────────────────────
-export const schedule = [
-  {
-    id: 'sch-01',
-    time: 'TBD',
-    title: 'Registration & Check-In',
-    description: 'Participant registration and check-in begins.',
+// ─── Symposium-wide Content ───────────────────────────────────────────────────
+export const symposiumInfo = {
+  title: 'AURIX 2027',
+  brand: 'AURIX',
+  year: '2027',
+  tagline: 'Where Tech Meets Talent.',
+  eventDate: {
+    label: '30 January 2027',
+    iso: '2027-01-30T00:00:00',
   },
-  {
-    id: 'sch-02',
-    time: 'TBD',
-    title: 'Inauguration',
-    description: 'Official inauguration of AURIX 2027.',
-  },
-  {
-    id: 'sch-03',
-    time: 'TBD',
-    title: 'Technical Events',
-    description: 'Technical events commence.',
-  },
-  {
-    id: 'sch-04',
-    time: 'TBD',
-    title: 'Non-Technical Events',
-    description: 'Non-technical and fun events.',
-  },
-  {
-    id: 'sch-05',
-    time: 'TBD',
-    title: 'Prize Distribution',
-    description: 'Awards and certificate distribution ceremony.',
-  },
-]
-
-// ─── Venue & Contact ───────────────────────────────────────────────────────────
-export const venueInfo = {
   college: 'New Prince Shri Bhavani Arts and Science College',
   department: 'Department of Computer Science',
-  venue: 'TBD',                           // TODO: Set venue hall/auditorium
-  address: 'TBD',                         // TODO: Set full address
-  mapUrl: null,                           // TODO: Set Google Maps embed URL
-  contacts: [
-    { name: 'TBD', role: 'Symposium Head', phone: 'TBD', email: 'TBD' },
-    { name: 'TBD', role: 'Technical Coordinator', phone: 'TBD', email: 'TBD' },
-    { name: 'TBD', role: 'Non-Technical Coordinator', phone: 'TBD', email: 'TBD' },
+  eligibility: pendingText,
+  chiefGuest: {
+    name: 'TBD',
+    designation: 'TBD',
+    organization: 'TBD',
+    bio: pendingText,
+    photo: null,
+  },
+  awards: {
+    placements: [
+      { place: '1st', title: 'TBD' },
+      { place: '2nd', title: 'TBD' },
+      { place: '3rd', title: 'TBD' },
+    ],
+    participationCertificate: pendingText,
+  },
+  schedule: [
+    {
+      id: 'schedule-placeholder',
+      time: 'TBD',
+      title: 'Schedule to be announced',
+      description: pendingText,
+    },
   ],
+  venue: {
+    name: 'TBD',
+    address: 'TBD',
+    mapUrl: null,
+    contacts: [
+      { name: 'TBD', role: 'Symposium Head', phone: 'TBD', email: 'TBD' },
+      { name: 'TBD', role: 'Technical Coordinator', phone: 'TBD', email: 'TBD' },
+      { name: 'TBD', role: 'Non-Technical Coordinator', phone: 'TBD', email: 'TBD' },
+    ],
+    socialLinks: [],
+  },
+}
+
+export const eventCatalog = {
+  technical: technicalEvents,
+  nonTechnical: nonTechnicalEvents,
+  fun: funEvents,
+}
+
+// Backward-compatible aliases used by existing pages.
+export const chiefGuest = symposiumInfo.chiefGuest
+export const schedule = symposiumInfo.schedule
+export const venueInfo = {
+  ...symposiumInfo.venue,
+  college: symposiumInfo.college,
+  department: symposiumInfo.department,
+  venue: symposiumInfo.venue.name,
 }
 
 // ─── Helpers ──────────────────────────────────────────────────────────────────
 export const getEventById = (id) =>
-  [...technicalEvents, ...nonTechnicalEvents].find((e) => e.id === id || e.slug === id)
+  [...technicalEvents, ...nonTechnicalEvents, ...funEvents].find((e) => e.id === id || e.slug === id)
 
 export const getTechnicalEventById = (id) =>
   technicalEvents.find((e) => e.id === id || e.slug === id)
 
 export const getNonTechnicalEventById = (id) =>
   nonTechnicalEvents.find((e) => e.id === id || e.slug === id)
+
+export const getFunEventById = (id) =>
+  funEvents.find((e) => e.id === id)

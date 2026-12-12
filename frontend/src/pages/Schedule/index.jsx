@@ -1,7 +1,7 @@
 import React, { useEffect } from 'react'
 import { Calendar, Clock } from 'lucide-react'
 import SectionReveal from '../../components/animations/SectionReveal'
-import { schedule } from '../../data/events'
+import { schedule, symposiumInfo } from '../../data/events'
 import { useDimension } from '../../context/DimensionContext'
 
 export default function SchedulePage() {
@@ -18,7 +18,7 @@ export default function SchedulePage() {
         </SectionReveal>
         <SectionReveal variant="up" delay={0.1}>
           <h1 className="section-heading text-center mb-4">
-            30 January <span className="text-gradient-blue">2027</span>
+            <span className="text-gradient-blue">{symposiumInfo.eventDate.label}</span>
           </h1>
           <p className="text-center text-ice/40 font-body mb-14">
             Detailed timings will be announced closer to the event.
@@ -48,7 +48,7 @@ export default function SchedulePage() {
 
         <SectionReveal variant="up" delay={0.4}>
           <p className="text-center mt-12 text-ice/25 text-xs font-body">
-            Schedule subject to change. All registered participants will be informed of any updates.
+            Confirmed schedule details will be published here.
           </p>
         </SectionReveal>
       </div>

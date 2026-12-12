@@ -17,7 +17,7 @@ import Countdown from '../../components/common/Countdown'
 import PortalScene from '../../components/portal/PortalScene'
 import IntroSequence from '../../components/portal/IntroSequence'
 import { staggerContainer, staggerFadeUp } from '../../components/animations/motionVariants'
-import { technicalEvents, nonTechnicalEvents, funEvents, chiefGuest, schedule } from '../../data/events'
+import { technicalEvents, nonTechnicalEvents, funEvents, chiefGuest, schedule, symposiumInfo, venueInfo } from '../../data/events'
 import { useDimension } from '../../context/DimensionContext'
 
 gsap.registerPlugin(ScrollTrigger)
@@ -105,19 +105,19 @@ function HeroSection() {
           <div className="hero-chip mb-6 opacity-0">
             <span className="label-chip">
               <span className="w-1.5 h-1.5 rounded-full bg-electric-blue animate-pulse" />
-              Dept. of Computer Science · 30 January 2027
+              {symposiumInfo.department} · {symposiumInfo.eventDate.label}
             </span>
           </div>
 
           <h1 className="font-display font-bold leading-none tracking-tightest mb-6">
-            <span className="hero-word block text-gradient-aurora opacity-0" style={{ fontSize: 'clamp(4rem,12vw,10rem)' }}>AURIX</span>
-            <span className="hero-word block text-ice/85 opacity-0" style={{ fontSize: 'clamp(2.5rem,7vw,6rem)' }}>2027</span>
+            <span className="hero-word block text-gradient-aurora opacity-0" style={{ fontSize: 'clamp(4rem,12vw,10rem)' }}>{symposiumInfo.brand}</span>
+            <span className="hero-word block text-ice/85 opacity-0" style={{ fontSize: 'clamp(2.5rem,7vw,6rem)' }}>{symposiumInfo.year}</span>
           </h1>
 
-          <p className="hero-sub text-xl sm:text-2xl font-display text-ice/70 mb-1 opacity-0">Where Tech Meets Talent.</p>
+          <p className="hero-sub text-xl sm:text-2xl font-display text-ice/70 mb-1 opacity-0">{symposiumInfo.tagline}</p>
           <p className="hero-sub text-sm font-body tracking-widest uppercase text-electric-blue/70 mb-8 opacity-0">Ignite. Innovate. Inspire.</p>
           <p className="hero-sub text-sm font-body opacity-0" style={{ color: 'rgba(244,245,250,0.35)' }}>
-            New Prince Shri Bhavani Arts and Science College
+            {symposiumInfo.college}
           </p>
 
           <div className="hero-count mb-10 opacity-0">
@@ -156,16 +156,20 @@ function AboutSection() {
             </ScrollRevealSection>
             <ScrollRevealSection variant="left" delay={0.15}>
               <p className="font-body leading-relaxed mb-4" style={{ color: 'rgba(244,245,250,0.55)' }}>
-                AURIX 2027 is the annual national-level symposium hosted by the Department of Computer Science,
-                New Prince Shri Bhavani Arts and Science College — a convergence of technology, creativity, and talent.
+                {symposiumInfo.title} is hosted by {symposiumInfo.department},
+                {` ${symposiumInfo.college}`} — a convergence of technology, creativity, and talent.
               </p>
               <p className="font-body leading-relaxed" style={{ color: 'rgba(244,245,250,0.4)' }}>
-                Two distinct universes await you on <strong style={{ color: 'rgba(244,245,250,0.7)' }}>30 January 2027</strong>. Compete, create, and connect.
+                Two distinct universes await you on <strong style={{ color: 'rgba(244,245,250,0.7)' }}>{symposiumInfo.eventDate.label}</strong>. Compete, create, and connect.
               </p>
             </ScrollRevealSection>
             <ScrollRevealSection variant="left" delay={0.2}>
               <div className="mt-8 flex flex-wrap gap-8">
-                {[{ label: 'Events', value: '8+' }, { label: 'Universes', value: '2' }, { label: 'Medals', value: '3' }].map(({ label, value }) => (
+                {[
+                  { label: 'Events', value: String(technicalEvents.length + nonTechnicalEvents.length) },
+                  { label: 'Universes', value: '2' },
+                  { label: 'Awards', value: 'TBD' },
+                ].map(({ label, value }) => (
                   <div key={label}>
                     <span className="font-display text-5xl font-bold text-gradient-blue block leading-none">{value}</span>
                     <span className="text-xs font-body tracking-widest uppercase mt-2 block" style={{ color: 'rgba(244,245,250,0.35)' }}>{label}</span>
@@ -191,10 +195,10 @@ function AboutSection() {
 /* ── HIGHLIGHTS ───────────────────────────────────────────────────────── */
 function HighlightsSection() {
   const highlights = [
-    { label: 'Technical Events', value: '4', Icon: Cpu, color: '#1677FF' },
-    { label: 'Non-Technical Events', value: '5', Icon: Sparkles, color: '#E0399B' },
-    { label: 'Participation', value: 'Student', Icon: Users, color: '#20E3D2' },
-    { label: 'Awards', value: 'Medals', Icon: Trophy, color: '#FFD700' },
+    { label: 'Technical Events', value: String(technicalEvents.length), Icon: Cpu, color: '#1677FF' },
+    { label: 'Non-Technical Events', value: String(nonTechnicalEvents.length), Icon: Sparkles, color: '#E0399B' },
+    { label: 'Eligibility', value: 'TBD', Icon: Users, color: '#20E3D2' },
+    { label: 'Awards', value: 'TBD', Icon: Trophy, color: '#FFD700' },
   ]
   return (
     <section className="relative py-24" style={{ background: '#080B16' }}>
@@ -248,14 +252,20 @@ function ChiefGuestSection() {
             <div className="card-glass rounded-sm p-8 sm:p-12 flex flex-col sm:flex-row gap-8 items-center">
               <div className="w-36 h-36 rounded-sm flex-shrink-0 overflow-hidden flex items-center justify-center relative"
                 style={{ background: '#1C2235', border: '1px solid rgba(255,255,255,0.1)' }}>
-                <div className="absolute inset-0 opacity-20" style={{ background: 'linear-gradient(135deg, #542BCE, #1677FF)' }} />
-                <div className="relative text-center px-3">
-                  <div className="w-14 h-14 rounded-full mx-auto mb-2 flex items-center justify-center"
-                    style={{ background: 'rgba(37,42,59,0.8)', border: '1px solid rgba(255,255,255,0.1)' }}>
-                    <span style={{ color: 'rgba(244,245,250,0.3)', fontSize: 24 }}>?</span>
-                  </div>
-                  <p className="text-xs font-body" style={{ color: 'rgba(244,245,250,0.25)' }}>Photo TBD</p>
-                </div>
+                {chiefGuest.photo ? (
+                  <img src={chiefGuest.photo} alt={chiefGuest.name} className="w-full h-full object-cover" />
+                ) : (
+                  <>
+                    <div className="absolute inset-0 opacity-20" style={{ background: 'linear-gradient(135deg, #542BCE, #1677FF)' }} />
+                    <div className="relative text-center px-3">
+                      <div className="w-14 h-14 rounded-full mx-auto mb-2 flex items-center justify-center"
+                        style={{ background: 'rgba(37,42,59,0.8)', border: '1px solid rgba(255,255,255,0.1)' }}>
+                        <span style={{ color: 'rgba(244,245,250,0.3)', fontSize: 24 }}>?</span>
+                      </div>
+                      <p className="text-xs font-body" style={{ color: 'rgba(244,245,250,0.25)' }}>Photo TBD</p>
+                    </div>
+                  </>
+                )}
               </div>
               <div>
                 <p className="font-display text-2xl font-bold text-ice mb-1">{chiefGuest.name === 'TBD' ? 'To Be Announced' : chiefGuest.name}</p>
@@ -302,6 +312,7 @@ function TechnicalPreview() {
                 className={`event-card group cursor-pointer p-6 ${i === 0 ? 'lg:col-span-2' : ''}`}
                 style={{ borderColor: `${event.accent}1A` }}>
                 <Link to={`/technical/events/${event.slug}`} className="block h-full">
+                  {event.image && <img src={event.image} alt="" className="w-full aspect-video object-cover rounded-sm mb-5" />}
                   <div className="h-px w-full mb-6" style={{ background: `linear-gradient(90deg, ${event.accent}, transparent)` }} />
                   <div className="flex items-start justify-between mb-5">
                     <div className="w-10 h-10 rounded-sm flex items-center justify-center"
@@ -369,6 +380,7 @@ function NonTechnicalPreview() {
                 <motion.div key={event.id} variants={staggerFadeUp}>
                   <Link to={`/non-technical/events/${event.slug}`}
                     className="block event-card p-6 h-full" style={{ borderColor: `${event.accent}1A` }}>
+                    {event.image && <img src={event.image} alt="" className="w-full aspect-video object-cover rounded-sm mb-4" />}
                     <div className="w-9 h-9 rounded-full flex items-center justify-center mb-4"
                       style={{ background: `${event.accent}18`, border: `1px solid ${event.accent}28` }}>
                       <Icon size={16} style={{ color: event.accent }} />
@@ -387,6 +399,7 @@ function NonTechnicalPreview() {
               <Link to={`/non-technical/events/${event.slug}`}
                 className="block relative event-card p-6 h-full overflow-hidden group"
                 style={{ background: 'rgba(255,107,107,0.05)', borderColor: 'rgba(255,107,107,0.28)' }}>
+                {event.image && <img src={event.image} alt="" className="w-full aspect-video object-cover rounded-sm mb-5" />}
                 <div className="label-chip mb-3" style={{ borderColor: 'rgba(255,107,107,0.4)', color: '#FF6B6B' }}>Featured</div>
                 <div className="w-14 h-14 rounded-sm flex items-center justify-center mb-4"
                   style={{ background: 'rgba(255,107,107,0.14)', border: '1px solid rgba(255,107,107,0.3)' }}>
@@ -409,11 +422,15 @@ function NonTechnicalPreview() {
 
 /* ── PRIZES ───────────────────────────────────────────────────────────── */
 function PrizesSection() {
-  const prizes = [
-    { place: '1st', medal: 'Gold Medal',   Icon: Trophy, color: '#FFD700', bg: 'rgba(255,215,0,0.07)',   border: 'rgba(255,215,0,0.22)'   },
-    { place: '2nd', medal: 'Silver Medal', Icon: Medal,  color: '#C0C0C0', bg: 'rgba(192,192,192,0.07)', border: 'rgba(192,192,192,0.22)' },
-    { place: '3rd', medal: 'Bronze Medal', Icon: Award,  color: '#CD7F32', bg: 'rgba(205,127,50,0.07)',  border: 'rgba(205,127,50,0.22)'  },
+  const prizeStyles = [
+    { Icon: Trophy, color: '#FFD700', bg: 'rgba(255,215,0,0.07)', border: 'rgba(255,215,0,0.22)' },
+    { Icon: Medal, color: '#C0C0C0', bg: 'rgba(192,192,192,0.07)', border: 'rgba(192,192,192,0.22)' },
+    { Icon: Award, color: '#CD7F32', bg: 'rgba(205,127,50,0.07)', border: 'rgba(205,127,50,0.22)' },
   ]
+  const prizes = symposiumInfo.awards.placements.map((prize, index) => ({
+    ...prize,
+    ...prizeStyles[index],
+  }))
   return (
     <section className="relative py-24 overflow-hidden">
       <div className="absolute inset-0" style={{ background: '#080B16' }} />
@@ -421,11 +438,11 @@ function PrizesSection() {
         <ScrollRevealSection variant="fade"><div className="label-chip mb-8 mx-auto w-fit">Awards &amp; Recognition</div></ScrollRevealSection>
         <ScrollRevealSection variant="up" delay={0.08}>
           <h2 className="section-heading text-center mb-3">Win. <span className="text-gradient-aurora">Celebrate.</span> Shine.</h2>
-          <p className="text-center font-body mb-14" style={{ color: 'rgba(244,245,250,0.35)' }}>All participants receive certificates. Top three receive medals per event.</p>
+          <p className="text-center font-body mb-14" style={{ color: 'rgba(244,245,250,0.35)' }}>Award details are subject to official confirmation.</p>
         </ScrollRevealSection>
         <motion.div className="grid grid-cols-1 sm:grid-cols-3 gap-6 max-w-3xl mx-auto"
           variants={staggerContainer(0.15)} initial="hidden" whileInView="visible" viewport={{ once: true, amount: 0.2 }}>
-          {prizes.map(({ place, medal, Icon, color, bg, border }) => (
+          {prizes.map(({ place, title, Icon, color, bg, border }) => (
             <motion.div key={place} variants={staggerFadeUp}
               className="p-8 flex flex-col items-center text-center rounded-sm"
               style={{ background: bg, border: `1px solid ${border}` }}>
@@ -435,13 +452,13 @@ function PrizesSection() {
                 <Icon size={28} style={{ color }} />
               </motion.div>
               <p className="font-display text-xs tracking-widest uppercase mb-1.5" style={{ color }}>{place} Place</p>
-              <p className="font-display text-xl font-bold text-ice">{medal}</p>
+              <p className="font-display text-xl font-bold text-ice">{title}</p>
             </motion.div>
           ))}
         </motion.div>
         <ScrollRevealSection variant="fade" delay={0.3}>
           <p className="text-center mt-10 text-sm font-body" style={{ color: 'rgba(244,245,250,0.35)' }}>
-            🎓 &nbsp;Participation Certificates for every registered participant
+            {symposiumInfo.awards.participationCertificate}
           </p>
         </ScrollRevealSection>
       </div>
@@ -454,7 +471,7 @@ function WhyAurixSection() {
   const features = [
     { title: 'Technical Depth', text: 'Explore structured competitive experiences across technology-focused event formats.', Icon: Cpu },
     { title: 'Creative Expression', text: 'Discover events designed for performance, creativity, entertainment and collaboration.', Icon: Sparkles },
-    { title: 'Recognition', text: 'Celebrate participation through certificates and event awards defined by the organising committee.', Icon: Award },
+    { title: 'Recognition', text: 'Award and participation-recognition details will be shared when officially confirmed.', Icon: Award },
   ]
   return (
     <section className="relative py-24 overflow-hidden" style={{ background: '#0D1121' }}>
@@ -494,7 +511,7 @@ function ScheduleSection() {
       <div className="absolute inset-0" style={{ background: 'rgba(13,17,33,0.5)' }} />
       <div className="relative max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
         <ScrollRevealSection variant="fade">
-          <div className="label-chip mb-8 mx-auto w-fit"><Calendar size={12} /> Schedule · 30 Jan 2027</div>
+          <div className="label-chip mb-8 mx-auto w-fit"><Calendar size={12} /> Schedule · {symposiumInfo.eventDate.label}</div>
         </ScrollRevealSection>
         <ScrollRevealSection variant="up" delay={0.08}>
           <h2 className="section-heading text-center mb-14">Event <span className="text-gradient-blue">Timeline</span></h2>
@@ -597,10 +614,10 @@ function ContactSection() {
             <div className="card-glass p-8 rounded-sm h-full">
               <h3 className="font-display font-semibold text-ice text-lg mb-5">Venue</h3>
               <div className="flex flex-col gap-3">
-                <p className="font-display font-bold" style={{ color: 'rgba(244,245,250,0.9)' }}>New Prince Shri Bhavani Arts and Science College</p>
-                <p className="text-sm font-body" style={{ color: 'rgba(22,119,255,0.6)' }}>Department of Computer Science</p>
-                <p className="text-sm font-body" style={{ color: 'rgba(244,245,250,0.35)' }}>Venue: To Be Announced</p>
-                <p className="text-sm font-body" style={{ color: 'rgba(244,245,250,0.35)' }}>Address: To Be Announced</p>
+                <p className="font-display font-bold" style={{ color: 'rgba(244,245,250,0.9)' }}>{venueInfo.college}</p>
+                <p className="text-sm font-body" style={{ color: 'rgba(22,119,255,0.6)' }}>{venueInfo.department}</p>
+                <p className="text-sm font-body" style={{ color: 'rgba(244,245,250,0.35)' }}>Venue: {venueInfo.venue === 'TBD' ? 'To Be Announced' : venueInfo.venue}</p>
+                <p className="text-sm font-body" style={{ color: 'rgba(244,245,250,0.35)' }}>Address: {venueInfo.address === 'TBD' ? 'To Be Announced' : venueInfo.address}</p>
               </div>
             </div>
           </ScrollRevealSection>
@@ -608,15 +625,11 @@ function ContactSection() {
             <div className="card-glass p-8 rounded-sm h-full">
               <h3 className="font-display font-semibold text-ice text-lg mb-5">Contacts</h3>
               <div className="flex flex-col gap-4">
-                {[
-                  { role: 'Symposium Head', name: 'TBD', phone: 'TBD' },
-                  { role: 'Technical Coordinator', name: 'TBD', phone: 'TBD' },
-                  { role: 'Non-Technical Coordinator', name: 'TBD', phone: 'TBD' },
-                ].map(c => (
+                {venueInfo.contacts.map(c => (
                   <div key={c.role} className="pb-3 last:pb-0" style={{ borderBottom: '1px solid rgba(255,255,255,0.05)' }}>
                     <p className="text-xs font-body tracking-widest uppercase mb-1" style={{ color: 'rgba(22,119,255,0.45)' }}>{c.role}</p>
-                    <p className="text-sm font-body" style={{ color: 'rgba(244,245,250,0.65)' }}>{c.name}</p>
-                    <p className="text-xs font-body" style={{ color: 'rgba(244,245,250,0.25)' }}>{c.phone}</p>
+                    <p className="text-sm font-body" style={{ color: 'rgba(244,245,250,0.65)' }}>{c.name === 'TBD' ? 'To Be Announced' : c.name}</p>
+                    <p className="text-xs font-body" style={{ color: 'rgba(244,245,250,0.25)' }}>{c.phone === 'TBD' ? 'To Be Announced' : c.phone}</p>
                   </div>
                 ))}
               </div>
@@ -636,7 +649,7 @@ function ContactSection() {
 /* ── FUN EVENTS (last before footer) ─────────────────────────────────── */
 function FunEventsSection() {
   return (
-    <section className="relative py-28 overflow-hidden" style={{ background: 'linear-gradient(180deg, #0A080F 0%, #0D0A14 100%)' }}>
+    <section id="fun-events" className="relative py-28 overflow-hidden" style={{ background: 'linear-gradient(180deg, #0A080F 0%, #0D0A14 100%)' }}>
       <div className="absolute top-0 left-0 right-0 h-px"
         style={{ background: 'linear-gradient(90deg, transparent, rgba(224,57,155,0.35), transparent)' }} />
       <div className="absolute inset-0 pointer-events-none overflow-hidden">
@@ -658,7 +671,7 @@ function FunEventsSection() {
         <ScrollRevealSection variant="up" delay={0.08}>
           <h2 className="section-heading text-center mb-3 text-gradient-creative">Pure. Fun.</h2>
           <p className="text-center font-body mb-14 max-w-md mx-auto" style={{ color: 'rgba(244,245,250,0.35)' }}>
-            Take a break, have a laugh, and compete in ways you never expected. Fun events will be announced soon.
+            Fun event names and details will be announced when confirmed.
           </p>
         </ScrollRevealSection>
         <motion.div className="grid grid-cols-1 sm:grid-cols-3 gap-6"
@@ -667,20 +680,24 @@ function FunEventsSection() {
             const Icon = FUN_ICONS[ev.icon] ?? Star
             return (
               <motion.div key={ev.id} variants={staggerFadeUp}
-                className="relative p-8 rounded-sm text-center overflow-hidden"
-                style={{ background: 'rgba(255,255,255,0.02)', border: '1px solid rgba(224,57,155,0.13)' }}
+                className="h-full"
                 whileHover={{ y: -4 }} transition={{ duration: 0.25 }}>
-                <motion.div className="w-14 h-14 rounded-full flex items-center justify-center mx-auto mb-5"
-                  style={{ background: 'rgba(224,57,155,0.09)', border: '1px solid rgba(224,57,155,0.22)' }}
-                  whileHover={{ scale: 1.1, rotate: 10 }} transition={{ duration: 0.2 }}>
-                  <Icon size={22} style={{ color: '#E0399B' }} />
-                </motion.div>
-                <h3 className="font-display font-bold text-ice text-lg mb-2">{ev.title}</h3>
-                <p className="text-sm font-body" style={{ color: 'rgba(244,245,250,0.35)' }}>{ev.description}</p>
-                <span className="mt-5 inline-block px-3 py-1 rounded-full text-xs font-body"
-                  style={{ background: 'rgba(224,57,155,0.06)', border: '1px solid rgba(224,57,155,0.18)', color: 'rgba(224,57,155,0.5)' }}>
-                  Coming Soon
-                </span>
+                <Link to={`/fun/events/${ev.id}`}
+                  className="relative block h-full p-8 rounded-sm text-center overflow-hidden"
+                  style={{ background: 'rgba(255,255,255,0.02)', border: '1px solid rgba(224,57,155,0.13)' }}>
+                  {ev.image && <img src={ev.image} alt="" className="w-full aspect-video object-cover rounded-sm mb-5" />}
+                  <motion.div className="w-14 h-14 rounded-full flex items-center justify-center mx-auto mb-5"
+                    style={{ background: 'rgba(224,57,155,0.09)', border: '1px solid rgba(224,57,155,0.22)' }}
+                    whileHover={{ scale: 1.1, rotate: 10 }} transition={{ duration: 0.2 }}>
+                    <Icon size={22} style={{ color: '#E0399B' }} />
+                  </motion.div>
+                  <h3 className="font-display font-bold text-ice text-lg mb-2">{ev.title}</h3>
+                  <p className="text-sm font-body" style={{ color: 'rgba(244,245,250,0.35)' }}>{ev.description}</p>
+                  <span className="mt-5 inline-block px-3 py-1 rounded-full text-xs font-body"
+                    style={{ background: 'rgba(224,57,155,0.06)', border: '1px solid rgba(224,57,155,0.18)', color: 'rgba(224,57,155,0.5)' }}>
+                    Coming Soon
+                  </span>
+                </Link>
               </motion.div>
             )
           })}

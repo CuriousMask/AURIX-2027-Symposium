@@ -5,6 +5,7 @@ import { CheckCircle, AlertCircle, User } from 'lucide-react'
 import SectionReveal from '../../components/animations/SectionReveal'
 import { useAuth } from '../../context/AuthContext'
 import { useDimension } from '../../context/DimensionContext'
+import { symposiumInfo } from '../../data/events'
 
 const DEPARTMENTS = [
   'Computer Science', 'Information Technology', 'Electronics',
@@ -191,8 +192,7 @@ export default function CompleteProfilePage() {
               </div>
 
               <p className="text-xs font-body" style={{ color: 'rgba(244,245,250,0.3)' }}>
-                * Only students of New Prince Shri Bhavani Arts and Science College may register for events.
-                Your register number will be verified by the organising team.
+                {symposiumInfo.eligibility}
               </p>
 
               <button type="submit" disabled={loading}

@@ -2,6 +2,7 @@ import React from 'react'
 import { Link } from 'react-router-dom'
 import AurixLogo from './AurixLogo'
 import { ArrowUpRight } from 'lucide-react'
+import { symposiumInfo, venueInfo } from '../../data/events'
 
 const footerLinks = {
   Explore: [
@@ -35,15 +36,15 @@ export default function Footer() {
           <div className="lg:col-span-2">
             <AurixLogo size="md" variant="full" />
             <p className="mt-4 text-ice/40 text-sm font-body leading-relaxed max-w-xs">
-              Where Tech Meets Talent. <br />
+              {symposiumInfo.tagline} <br />
               Ignite. Innovate. Inspire.
             </p>
             <p className="mt-5 text-ice/30 text-xs font-body leading-relaxed max-w-xs">
-              New Prince Shri Bhavani Arts and Science College<br />
-              Department of Computer Science
+              {symposiumInfo.college}<br />
+              {symposiumInfo.department}
             </p>
             <p className="mt-3 text-electric-blue/60 text-xs font-display tracking-wider uppercase">
-              30 January 2027
+              {symposiumInfo.eventDate.label}
             </p>
           </div>
 
@@ -78,14 +79,14 @@ export default function Footer() {
         <div className="pt-8 border-t border-white/[0.05] flex flex-col sm:flex-row
                         items-center justify-between gap-4">
           <p className="text-xs font-body text-ice/25">
-            © 2027 AURIX — New Prince Shri Bhavani Arts and Science College. All rights reserved.
+            © {symposiumInfo.year} {symposiumInfo.brand} — {symposiumInfo.college}. All rights reserved.
           </p>
           <p className="text-xs font-body text-ice/20">
-            Designed & Developed by the Department of Computer Science
+            Designed & Developed by {symposiumInfo.department}
           </p>
         </div>
         <p className="mt-5 text-center text-2xs font-body tracking-widest uppercase text-ice/20">
-          Social media links — to be announced
+          {venueInfo.socialLinks.length > 0 ? venueInfo.socialLinks.join(' · ') : 'Social media links — to be announced'}
         </p>
       </div>
     </footer>
