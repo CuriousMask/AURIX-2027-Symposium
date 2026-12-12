@@ -42,7 +42,7 @@ export default function Footer() {
               {symposiumInfo.college}<br />
               {symposiumInfo.department}
             </p>
-            <p className="mt-3 text-electric-blue/60 text-xs font-display tracking-wider uppercase">
+            <p className="mt-3 text-electric-blue/60 text-xs font-body tracking-wider uppercase">
               {symposiumInfo.eventDate.label}
             </p>
           </div>
@@ -50,7 +50,7 @@ export default function Footer() {
           {/* Nav columns */}
           {Object.entries(footerLinks).map(([heading, links]) => (
             <div key={heading}>
-              <h4 className="text-xs font-display font-semibold tracking-widest uppercase text-ice/30 mb-4">
+              <h4 className="text-xs font-display font-medium tracking-widest uppercase text-ice/30 mb-4">
                 {heading}
               </h4>
               <ul className="flex flex-col gap-2.5">

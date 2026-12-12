@@ -53,7 +53,7 @@ export default function LoginPage() {
         <SectionReveal variant="scale">
           <div className="card-glass rounded-sm p-8 sm:p-10">
             <div className="text-center mb-8">
-              <h1 className="font-display font-bold text-3xl text-ice mb-2">Sign In</h1>
+              <h1 className="font-display font-medium text-3xl text-ice mb-2">Sign In</h1>
               <p className="font-body text-sm" style={{ color: 'rgba(244,245,250,0.4)' }}>
                 Access your AURIX 2027 account
               </p>

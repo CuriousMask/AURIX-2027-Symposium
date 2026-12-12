@@ -34,7 +34,7 @@ export default function Countdown({ className = '' }) {
   if (time.over) {
     return (
       <div className={`${className} text-center`}>
-        <p className="font-display text-lg text-cyan tracking-wide">The event is happening today!</p>
+        <p className="font-body text-lg text-cyan tracking-wide">The event is happening today!</p>
       </div>
     )
   }
@@ -44,7 +44,7 @@ export default function Countdown({ className = '' }) {
       {units.map(({ label, value }, i) => (
         <React.Fragment key={label}>
           <div className="flex flex-col items-center">
-            <span className="font-display font-bold text-3xl sm:text-5xl tabular-nums leading-none text-white">
+            <span className="font-display countdown-number font-medium text-3xl sm:text-5xl tabular-nums leading-[1.05] text-white">
               {String(value).padStart(2, '0')}
             </span>
             <span className="font-body text-2xs sm:text-xs tracking-widest uppercase text-ice/40 mt-1">
@@ -52,7 +52,7 @@ export default function Countdown({ className = '' }) {
             </span>
           </div>
           {i < 3 && (
-            <span className="font-display text-2xl sm:text-4xl text-electric-blue/50 select-none pb-3">:</span>
+            <span className="font-display font-medium text-2xl sm:text-4xl text-electric-blue/50 select-none pb-3">:</span>
           )}
         </React.Fragment>
       ))}

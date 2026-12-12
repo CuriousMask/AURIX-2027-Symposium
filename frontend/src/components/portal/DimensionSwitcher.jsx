@@ -130,7 +130,7 @@ function SwitchButton({ label, sublabel, icon: Icon, active, accent, onClick, co
           <Icon size={14} style={{ color: accent }} />
         </div>
         <span
-          className="font-display font-semibold text-sm"
+          className="font-body font-semibold text-sm"
           style={{ color: active ? 'rgba(244,245,250,0.95)' : 'rgba(244,245,250,0.45)' }}
         >
           {label}

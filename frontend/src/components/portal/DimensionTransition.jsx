@@ -201,7 +201,7 @@ export default function DimensionTransition() {
             {/* Label */}
             <p
               ref={labelRef}
-              className="absolute font-display text-xs tracking-widest uppercase"
+              className="absolute font-body font-medium text-xs tracking-widest uppercase"
               style={{
                 top:     '50%',
                 marginTop: 54,

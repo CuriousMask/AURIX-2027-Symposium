@@ -114,12 +114,12 @@ function HeroSection() {
             </span>
           </div>
 
-          <h1 className="font-display font-bold leading-none tracking-tightest mb-6">
+          <h1 className="font-display font-bold leading-[1.05] tracking-tightest mb-6">
             <span className="hero-word block text-gradient-aurora opacity-0" style={{ fontSize: 'clamp(4rem,12vw,10rem)' }}>{symposiumInfo.brand}</span>
             <span className="hero-word block text-ice/85 opacity-0" style={{ fontSize: 'clamp(2.5rem,7vw,6rem)' }}>{symposiumInfo.year}</span>
           </h1>
 
-          <p className="hero-sub text-xl sm:text-2xl font-display text-ice/70 mb-1 opacity-0">{symposiumInfo.tagline}</p>
+          <p className="hero-sub text-xl sm:text-2xl font-body text-ice/70 mb-1 opacity-0">{symposiumInfo.tagline}</p>
           <p className="hero-sub text-sm font-body tracking-widest uppercase text-electric-blue/70 mb-8 opacity-0">Ignite. Innovate. Inspire.</p>
           <p className="hero-sub text-sm font-body opacity-0" style={{ color: 'rgba(244,245,250,0.35)' }}>
             {symposiumInfo.college}
@@ -176,7 +176,7 @@ function AboutSection() {
                   { label: 'Medal Places', value: '3' },
                 ].map(({ label, value }) => (
                   <div key={label}>
-                    <span className="font-display text-5xl font-bold text-gradient-blue block leading-none">{value}</span>
+                    <span className="font-body text-5xl font-semibold text-gradient-blue block leading-none">{value}</span>
                     <span className="text-xs font-body tracking-widest uppercase mt-2 block" style={{ color: 'rgba(244,245,250,0.35)' }}>{label}</span>
                   </div>
                 ))}
@@ -229,7 +229,7 @@ function HighlightsSection() {
                 style={{ background: `${color}12`, border: `1px solid ${color}28` }}>
                 <Icon size={20} style={{ color }} />
               </div>
-              <p className="font-display font-bold text-xl text-ice">{value}</p>
+              <p className="font-body font-semibold text-xl text-ice">{value}</p>
               <p className="text-xs font-body tracking-widest uppercase mt-2" style={{ color: 'rgba(244,245,250,0.35)' }}>
                 {label}
               </p>
@@ -250,7 +250,7 @@ function ChiefGuestSection() {
       <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <ScrollRevealSection variant="fade"><div className="label-chip mb-10 mx-auto w-fit">Chief Guest</div></ScrollRevealSection>
         <ScrollRevealSection variant="up" delay={0.1}>
-          <h2 className="section-heading text-center mb-14">Distinguished <span className="text-gradient-violet">Guest</span></h2>
+          <h2 className="section-heading section-heading-compact text-center mb-14">Distinguished <span className="text-gradient-violet">Guest</span></h2>
         </ScrollRevealSection>
         <ScrollRevealSection variant="scale" delay={0.15}>
           <div className="max-w-2xl mx-auto">
@@ -273,7 +273,7 @@ function ChiefGuestSection() {
                 )}
               </div>
               <div>
-                <p className="font-display text-2xl font-bold text-ice mb-1">{chiefGuest.name === 'TBD' ? 'To Be Announced' : chiefGuest.name}</p>
+                <p className="font-body text-2xl font-semibold text-ice mb-1">{chiefGuest.name === 'TBD' ? 'To Be Announced' : chiefGuest.name}</p>
                 <p className="text-sm font-body mb-0.5" style={{ color: 'rgba(22,119,255,0.7)' }}>{chiefGuest.designation === 'TBD' ? 'Designation — TBD' : chiefGuest.designation}</p>
                 <p className="text-xs font-body mb-5" style={{ color: 'rgba(244,245,250,0.35)' }}>{chiefGuest.organization === 'TBD' ? 'Organization — TBD' : chiefGuest.organization}</p>
                 <p className="text-sm font-body leading-relaxed" style={{ color: 'rgba(244,245,250,0.5)' }}>{chiefGuest.bio}</p>
@@ -326,7 +326,7 @@ function TechnicalPreview() {
                     </div>
                     <span className="text-xs font-body tracking-widest uppercase" style={{ color: 'rgba(244,245,250,0.15)' }}>0{i + 1}</span>
                   </div>
-                  <h3 className={`font-display font-bold text-ice mb-2 ${i === 0 ? 'text-2xl' : 'text-lg'}`}>{event.title}</h3>
+                  <h3 className={`font-display font-medium text-ice mb-2 ${i === 0 ? 'text-2xl' : 'text-lg'}`}>{event.title}</h3>
                   <p className="text-sm font-body leading-relaxed" style={{ color: 'rgba(244,245,250,0.4)' }}>
                     {event.coming_soon ? 'Details will be announced soon.' : event.description}
                   </p>
@@ -390,7 +390,7 @@ function NonTechnicalPreview() {
                       style={{ background: `${event.accent}18`, border: `1px solid ${event.accent}28` }}>
                       <Icon size={16} style={{ color: event.accent }} />
                     </div>
-                    <h3 className="font-display font-bold text-ice text-base mb-1">{event.title}</h3>
+                    <h3 className="font-display font-medium text-ice text-base mb-1">{event.title}</h3>
                     <p className="text-xs font-body" style={{ color: 'rgba(244,245,250,0.35)' }}>
                       {event.coming_soon ? 'Details will be announced soon.' : event.description}
                     </p>
@@ -410,7 +410,7 @@ function NonTechnicalPreview() {
                   style={{ background: 'rgba(255,107,107,0.14)', border: '1px solid rgba(255,107,107,0.3)' }}>
                   <Gamepad2 size={26} style={{ color: '#FF6B6B' }} />
                 </div>
-                <h3 className="font-display font-bold text-2xl text-ice mb-2">{event.title}</h3>
+                <h3 className="font-display font-medium text-2xl text-ice mb-2">{event.title}</h3>
                 <p className="text-sm font-body leading-relaxed mb-4" style={{ color: 'rgba(244,245,250,0.5)' }}>{event.tagline}</p>
                 <p className="text-xs font-body leading-relaxed p-3 rounded-sm"
                   style={{ color: 'rgba(255,107,107,0.7)', border: '1px solid rgba(255,107,107,0.2)', background: 'rgba(255,107,107,0.05)' }}>
@@ -442,7 +442,7 @@ function PrizesSection() {
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <ScrollRevealSection variant="fade"><div className="label-chip mb-8 mx-auto w-fit">Awards &amp; Recognition</div></ScrollRevealSection>
         <ScrollRevealSection variant="up" delay={0.08}>
-          <h2 className="section-heading text-center mb-3">Medals &amp; <span className="text-gradient-aurora">Certificates</span></h2>
+          <h2 className="section-heading section-heading-compact text-center mb-3">Medals &amp; <span className="text-gradient-aurora">Certificates</span></h2>
           <p className="text-center font-body mb-12" style={{ color: 'rgba(244,245,250,0.45)' }}>
             Recognition for winners and every participant.
           </p>
@@ -468,7 +468,7 @@ function PrizesSection() {
               </div>
               <div>
                 <p className="font-body text-xs tracking-widest uppercase mb-1" style={{ color: '#FFD700' }}>Medals</p>
-                <h3 className="font-display font-bold text-xl text-ice">Top Three Winners</h3>
+                <h3 className="font-display font-medium text-xl text-ice">Top Three Winners</h3>
               </div>
             </div>
             <p className="text-sm font-body text-ice/50 mb-5">{symposiumInfo.awards.medalNote}</p>
@@ -501,7 +501,7 @@ function PrizesSection() {
               </div>
               <div>
                 <p className="font-body text-xs tracking-widest uppercase mb-1" style={{ color: '#20E3D2' }}>Participation</p>
-                <h3 className="font-display font-bold text-xl text-ice">Certificates</h3>
+                <h3 className="font-display font-medium text-xl text-ice">Certificates</h3>
               </div>
             </div>
             <div className="flex-1 flex flex-col items-center justify-center text-center rounded-sm p-8"
@@ -510,7 +510,7 @@ function PrizesSection() {
                 style={{ background: 'rgba(32,227,210,0.08)', border: '1px solid rgba(32,227,210,0.24)' }}>
                 <FileText size={38} style={{ color: '#20E3D2' }} />
               </div>
-              <p className="font-display text-lg sm:text-xl font-bold text-ice leading-relaxed">
+              <p className="font-body text-lg sm:text-xl font-semibold text-ice leading-relaxed">
                 {symposiumInfo.awards.participationCertificate}
               </p>
             </div>
@@ -536,7 +536,7 @@ function WhyAurixSection() {
           <div className="label-chip mb-8 mx-auto w-fit">Why AURIX</div>
         </ScrollRevealSection>
         <ScrollRevealSection variant="up" delay={0.08}>
-          <h2 className="section-heading text-center mb-14">
+          <h2 className="section-heading section-heading-compact text-center mb-14">
             One Symposium. <span className="text-gradient-aurora">Two Universes.</span>
           </h2>
         </ScrollRevealSection>
@@ -548,7 +548,7 @@ function WhyAurixSection() {
                   style={{ background: 'rgba(84,43,206,0.12)', border: '1px solid rgba(84,43,206,0.28)' }}>
                   <Icon size={22} className="text-violet-light" />
                 </div>
-                <h3 className="font-display font-bold text-xl text-ice mb-3">{title}</h3>
+                <h3 className="font-display font-medium text-xl text-ice mb-3">{title}</h3>
                 <p className="text-sm font-body leading-relaxed text-ice/45">{text}</p>
               </div>
             </ScrollRevealSection>
@@ -583,8 +583,8 @@ function ScheduleSection() {
                     <Clock size={16} style={{ color: 'rgba(22,119,255,0.5)' }} />
                   </div>
                   <div className="pb-2 flex-1">
-                    <p className="font-display text-xs tracking-widest uppercase mb-1" style={{ color: 'rgba(22,119,255,0.55)' }}>{item.time}</p>
-                    <h3 className="font-display font-semibold text-ice text-lg mb-1">{item.title}</h3>
+                    <p className="font-body font-medium text-xs tracking-widest uppercase mb-1" style={{ color: 'rgba(22,119,255,0.55)' }}>{item.time}</p>
+                    <h3 className="font-display font-medium text-ice text-lg mb-1">{item.title}</h3>
                     <p className="text-sm font-body" style={{ color: 'rgba(244,245,250,0.35)' }}>{item.description}</p>
                   </div>
                 </div>
@@ -621,9 +621,9 @@ function ContactSection() {
         <div className="grid md:grid-cols-2 gap-6 max-w-4xl mx-auto">
           <ScrollRevealSection variant="left" delay={0.1}>
             <div className="card-glass p-8 rounded-sm h-full">
-              <h3 className="font-display font-semibold text-ice text-lg mb-5">Venue</h3>
+              <h3 className="font-display font-medium text-ice text-lg mb-5">Venue</h3>
               <div className="flex flex-col gap-3">
-                <p className="font-display font-bold" style={{ color: 'rgba(244,245,250,0.9)' }}>{venueInfo.college}</p>
+                <p className="font-body font-semibold" style={{ color: 'rgba(244,245,250,0.9)' }}>{venueInfo.college}</p>
                 <p className="text-sm font-body" style={{ color: 'rgba(22,119,255,0.6)' }}>{venueInfo.department}</p>
                 <p className="text-sm font-body" style={{ color: 'rgba(244,245,250,0.35)' }}>Venue: {venueInfo.venue === 'TBD' ? 'To Be Announced' : venueInfo.venue}</p>
                 <p className="text-sm font-body" style={{ color: 'rgba(244,245,250,0.35)' }}>Address: {venueInfo.address === 'TBD' ? 'To Be Announced' : venueInfo.address}</p>
@@ -632,7 +632,7 @@ function ContactSection() {
           </ScrollRevealSection>
           <ScrollRevealSection variant="right" delay={0.1}>
             <div className="card-glass p-8 rounded-sm h-full">
-              <h3 className="font-display font-semibold text-ice text-lg mb-5">Contacts</h3>
+              <h3 className="font-display font-medium text-ice text-lg mb-5">Contacts</h3>
               <div className="flex flex-col gap-4">
                 {venueInfo.contacts.map(c => (
                   <div key={c.role} className="pb-3 last:pb-0" style={{ borderBottom: '1px solid rgba(255,255,255,0.05)' }}>
@@ -689,7 +689,7 @@ function FunEventsSection() {
               <Link to={`/fun/events/${ev.id}`}
                 className="relative flex h-full min-h-[8rem] items-center justify-center overflow-hidden rounded-sm p-8 text-center"
                 style={{ background: 'rgba(255,255,255,0.02)', border: '1px solid rgba(224,57,155,0.13)' }}>
-                <h3 className="font-display font-bold text-ice text-lg">{ev.title}</h3>
+                <h3 className="font-display font-medium text-ice text-lg">{ev.title}</h3>
               </Link>
             </motion.div>
           ))}

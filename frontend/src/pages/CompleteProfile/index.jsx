@@ -81,7 +81,7 @@ export default function CompleteProfilePage() {
         <motion.div className="relative text-center"
           initial={{ opacity: 0, scale: 0.9 }} animate={{ opacity: 1, scale: 1 }}>
           <CheckCircle size={56} style={{ color: '#1677FF' }} className="mx-auto mb-4" />
-          <h2 className="font-display font-bold text-2xl text-ice mb-2">Profile Complete!</h2>
+          <h2 className="font-display font-medium text-2xl text-ice mb-2">Profile Complete!</h2>
           <p className="font-body text-sm" style={{ color: 'rgba(244,245,250,0.5)' }}>Redirecting to your dashboard…</p>
         </motion.div>
       </div>
@@ -102,7 +102,7 @@ export default function CompleteProfilePage() {
                 style={{ background: 'rgba(22,119,255,0.1)', border: '1px solid rgba(22,119,255,0.3)' }}>
                 <User size={22} style={{ color: '#1677FF' }} />
               </div>
-              <h1 className="font-display font-bold text-3xl text-ice mb-2">Complete Your Profile</h1>
+              <h1 className="font-display font-medium text-3xl text-ice mb-2">Complete Your Profile</h1>
               <p className="font-body text-sm" style={{ color: 'rgba(244,245,250,0.4)' }}>
                 Step 2 of 2 — Student details required for registration
               </p>

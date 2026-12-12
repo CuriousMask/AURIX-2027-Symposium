@@ -67,7 +67,7 @@ export default function EventDetailsPage({ universe }) {
             </div>
           </SectionReveal>
           <SectionReveal variant="left" delay={0.1}>
-            <h1 className="font-display font-bold text-4xl sm:text-6xl text-ice mb-4">
+            <h1 className="font-display font-medium text-4xl sm:text-6xl text-ice mb-4">
               {event.title}
             </h1>
             <p className="text-ice/60 font-body text-lg mb-8">{event.tagline}</p>
@@ -90,7 +90,7 @@ export default function EventDetailsPage({ universe }) {
             {/* About */}
             <SectionReveal variant="up">
               <div className="card-glass p-8 rounded-sm">
-                <h2 className="font-display font-bold text-xl text-ice mb-4">About the Event</h2>
+                <h2 className="font-display font-medium text-xl text-ice mb-4">About the Event</h2>
                 <p className="text-ice/60 font-body leading-relaxed">{event.about}</p>
               </div>
             </SectionReveal>
@@ -98,12 +98,12 @@ export default function EventDetailsPage({ universe }) {
             {/* Rules */}
             <SectionReveal variant="up" delay={0.1}>
               <div className="card-glass p-8 rounded-sm">
-                <h2 className="font-display font-bold text-xl text-ice mb-4">Rules & Regulations</h2>
+                <h2 className="font-display font-medium text-xl text-ice mb-4">Rules & Regulations</h2>
                 {event.rules && event.rules.length > 0 ? (
                   <ul className="flex flex-col gap-3">
                     {event.rules.map((rule, i) => (
                       <li key={i} className="flex gap-3 text-ice/60 font-body text-sm">
-                        <span style={{ color: accent }} className="flex-shrink-0 font-bold">{i + 1}.</span>
+                        <span style={{ color: accent }} className="flex-shrink-0 font-semibold">{i + 1}.</span>
                         {rule}
                       </li>
                     ))}
@@ -122,7 +122,7 @@ export default function EventDetailsPage({ universe }) {
             {/* Eligibility */}
             <SectionReveal variant="up" delay={0.15}>
               <div className="card-glass p-8 rounded-sm">
-                <h2 className="font-display font-bold text-xl text-ice mb-4">Eligibility</h2>
+                <h2 className="font-display font-medium text-xl text-ice mb-4">Eligibility</h2>
                 <p className="text-ice/60 font-body leading-relaxed">{event.eligibility}</p>
               </div>
             </SectionReveal>
@@ -131,7 +131,7 @@ export default function EventDetailsPage({ universe }) {
             {!event.isEsports && (
               <SectionReveal variant="up" delay={0.2}>
                 <div className="card-glass p-8 rounded-sm">
-                  <h2 className="font-display font-bold text-xl text-ice mb-4">Registration Instructions</h2>
+                  <h2 className="font-display font-medium text-xl text-ice mb-4">Registration Instructions</h2>
                   <p className="text-ice/60 font-body leading-relaxed">{event.registrationInstructions}</p>
                 </div>
               </SectionReveal>
@@ -145,7 +145,7 @@ export default function EventDetailsPage({ universe }) {
                   <div className="flex items-start gap-3">
                     <Gamepad2 size={18} className="text-coral flex-shrink-0 mt-0.5" />
                     <div>
-                      <h3 className="font-display font-semibold text-coral mb-2">Esports Registration Note</h3>
+                      <h3 className="font-display font-medium text-coral mb-2">Esports Registration Note</h3>
                       <p className="text-ice/60 font-body text-sm leading-relaxed">
                         {event.registrationInstructions}
                       </p>
@@ -164,7 +164,7 @@ export default function EventDetailsPage({ universe }) {
             {/* Quick info */}
             <SectionReveal variant="right">
               <div className="card-glass p-6 rounded-sm">
-                <h3 className="font-display font-semibold text-ice text-sm mb-4 tracking-wider uppercase">
+                <h3 className="font-display font-medium text-ice text-sm mb-4 tracking-wider uppercase">
                   Event Details
                 </h3>
                 <div className="flex flex-col gap-4">
@@ -197,7 +197,7 @@ export default function EventDetailsPage({ universe }) {
             {/* Coordinator */}
             <SectionReveal variant="right" delay={0.1}>
               <div className="card-glass p-6 rounded-sm">
-                <h3 className="font-display font-semibold text-ice text-sm mb-4 tracking-wider uppercase">
+                <h3 className="font-display font-medium text-ice text-sm mb-4 tracking-wider uppercase">
                   Coordinator
                 </h3>
                 <div className="flex flex-col gap-2">

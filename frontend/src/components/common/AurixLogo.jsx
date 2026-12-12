@@ -89,7 +89,7 @@ export default function AurixLogo({
         <text
           x="0"
           y="30"
-          fontFamily="'Space Grotesk', sans-serif"
+          fontFamily="'Unbounded', sans-serif"
           fontWeight="700"
           fontSize="32"
           letterSpacing="-1"

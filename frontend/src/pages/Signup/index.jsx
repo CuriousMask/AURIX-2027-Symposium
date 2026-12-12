@@ -63,7 +63,7 @@ export default function SignupPage() {
         <SectionReveal variant="scale">
           <div className="card-glass rounded-sm p-8 sm:p-10">
             <div className="text-center mb-8">
-              <h1 className="font-display font-bold text-3xl text-ice mb-2">Create Account</h1>
+              <h1 className="font-display font-medium text-3xl text-ice mb-2">Create Account</h1>
               <p className="font-body text-sm" style={{ color: 'rgba(244,245,250,0.4)' }}>
                 Step 1 of 2 — Account credentials
               </p>

@@ -288,7 +288,7 @@ export default function IntroSequence({ onComplete }) {
           {['Where', 'Tech', 'Meets', 'Talent.'].map((word, i) => (
             <span
               key={i}
-              className="intro-word font-display text-base sm:text-xl tracking-widest text-ice/60"
+              className="intro-word font-body text-base sm:text-xl tracking-widest text-ice/60"
             >
               {word}
             </span>

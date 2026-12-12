@@ -50,7 +50,7 @@ export default function NonTechnicalPage() {
             </div>
           </SectionReveal>
           <SectionReveal variant="left" delay={0.1}>
-            <h1 className="font-display font-bold leading-none tracking-tightest mb-6">
+            <h1 className="font-display font-medium leading-[1.05] tracking-tightest mb-6">
               <span className="block text-5xl sm:text-7xl text-gradient-creative">Expression.</span>
               <span className="block text-5xl sm:text-7xl text-ice">Creativity.</span>
               <span className="block text-5xl sm:text-7xl text-ice/40">Entertainment.</span>
@@ -73,7 +73,7 @@ export default function NonTechnicalPage() {
       <section className="relative py-20">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <SectionReveal>
-            <h2 className="font-display font-bold text-3xl sm:text-4xl text-ice mb-12">
+            <h2 className="font-display font-medium text-3xl sm:text-4xl text-ice mb-12">
               Non-Technical <span className="text-gradient-creative">Events</span>
             </h2>
           </SectionReveal>
@@ -109,7 +109,7 @@ export default function NonTechnicalPage() {
                           style={{ borderColor: 'rgba(255,107,107,0.4)', color: '#FF6B6B' }}>
                           Featured Event
                         </div>
-                        <h3 className="font-display font-bold text-3xl text-ice">{event.title}</h3>
+                        <h3 className="font-display font-medium text-3xl text-ice">{event.title}</h3>
                         <p className="text-ice/50 font-body mt-1">{event.tagline}</p>
                       </div>
                     </div>
@@ -164,7 +164,7 @@ export default function NonTechnicalPage() {
                           style={{ background: `${event.accent}15`, border: `1px solid ${event.accent}30` }}>
                           <Icon size={20} style={{ color: event.accent }} />
                         </div>
-                        <h3 className="font-display font-bold text-xl text-ice mb-2">{event.title}</h3>
+                        <h3 className="font-display font-medium text-xl text-ice mb-2">{event.title}</h3>
                         <p className="text-ice/40 text-sm font-body flex-1">{event.description}</p>
                         <span className="mt-4 inline-flex items-center gap-1 text-xs font-body text-ice/30
                                          group-hover:text-magenta transition-colors">
@@ -184,7 +184,7 @@ export default function NonTechnicalPage() {
       <section className="relative py-20">
         <div className="relative max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
           <SectionReveal>
-            <h2 className="font-display font-bold text-3xl sm:text-4xl text-ice mb-4">
+            <h2 className="font-display font-medium text-3xl sm:text-4xl text-ice mb-4">
               Bring Your <span className="text-gradient-creative">Best Performance</span>
             </h2>
             <p className="text-ice/50 font-body mb-8">

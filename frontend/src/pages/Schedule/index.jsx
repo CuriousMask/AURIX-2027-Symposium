@@ -37,7 +37,7 @@ export default function SchedulePage() {
                   </div>
                   <div className="card-glass rounded-sm p-6 flex-1">
                     <p className="text-xs font-body tracking-widest uppercase text-electric-blue/60 mb-1">{item.time}</p>
-                    <h3 className="font-display font-semibold text-ice text-lg mb-1">{item.title}</h3>
+                    <h3 className="font-display font-medium text-ice text-lg mb-1">{item.title}</h3>
                     <p className="text-ice/40 text-sm font-body">{item.description}</p>
                   </div>
                 </div>

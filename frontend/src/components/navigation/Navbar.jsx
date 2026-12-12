@@ -290,7 +290,7 @@ export default function Navbar() {
                   Login
                 </Link>
                 <Link to="/register"
-                  className="px-4 py-1.5 text-xs font-display font-semibold rounded-sm
+                  className="px-4 py-1.5 text-xs font-body font-semibold rounded-sm
                              tracking-wide uppercase transition-all duration-200"
                   style={{
                     background: `linear-gradient(135deg, ${accent}, ${accent}bb)`,
@@ -419,13 +419,13 @@ export default function Navbar() {
                 ) : (
                   <>
                     <Link to="/login" onClick={(e) => handleMobileNavClick(e, '/login')}
-                      className="text-center py-2.5 text-xs font-body rounded-sm
+                      className="text-center py-2.5 text-xs font-body font-medium rounded-sm
                                  border border-white/10 text-ice/60 hover:text-ice hover:border-white/20
                                  transition-all duration-200">
                       Login
                     </Link>
                     <Link to="/register" onClick={(e) => handleMobileNavClick(e, '/register')}
-                      className="text-center py-2.5 text-xs font-display font-semibold
+                      className="text-center py-2.5 text-xs font-body font-semibold
                                  rounded-sm tracking-wide uppercase transition-all duration-200"
                       style={{
                         background: `linear-gradient(135deg, ${accent}, ${accent}bb)`,

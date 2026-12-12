@@ -43,8 +43,8 @@ export default {
 
       // ─── Typography ──────────────────────────────────────────────────
       fontFamily: {
-        display: ['"Space Grotesk"', 'system-ui', 'sans-serif'],
-        body:    ['"Inter"', 'system-ui', 'sans-serif'],
+        display: ['var(--font-display)'],
+        body:    ['var(--font-body)'],
       },
 
       fontSize: {
@@ -54,7 +54,7 @@ export default {
       },
 
       letterSpacing: {
-        'tightest': '-0.05em',
+        'tightest': '-0.02em',
         'widest':   '0.3em',
         'ultra':    '0.5em',
       },

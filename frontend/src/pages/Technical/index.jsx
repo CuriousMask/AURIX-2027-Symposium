@@ -53,7 +53,7 @@ export default function TechnicalPage() {
             </div>
           </SectionReveal>
           <SectionReveal variant="left" delay={0.1}>
-            <h1 className="font-display font-bold leading-none tracking-tightest mb-6">
+            <h1 className="font-display font-medium leading-[1.05] tracking-tightest mb-6">
               <span className="block text-5xl sm:text-7xl text-ice">Precision.</span>
               <span className="block text-5xl sm:text-7xl text-gradient-blue">Intelligence.</span>
               <span className="block text-5xl sm:text-7xl text-ice/50">Innovation.</span>
@@ -79,7 +79,7 @@ export default function TechnicalPage() {
         <div className="absolute inset-0 bg-tech-grid opacity-50" />
         <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <SectionReveal>
-            <h2 className="font-display font-bold text-3xl sm:text-4xl text-ice mb-12">
+            <h2 className="font-display font-medium text-3xl sm:text-4xl text-ice mb-12">
               Technical <span className="text-gradient-blue">Events</span>
             </h2>
           </SectionReveal>
@@ -114,7 +114,7 @@ export default function TechnicalPage() {
                       style={{ boxShadow: `inset 0 0 0 1px ${event.accent}40` }} />
 
                     {/* Number */}
-                    <span className="absolute top-6 right-6 font-display text-6xl font-bold opacity-5 select-none"
+                    <span className="absolute top-6 right-6 font-body text-6xl font-semibold opacity-5 select-none"
                       style={{ color: event.accent }}>
                       0{i + 1}
                     </span>
@@ -129,7 +129,7 @@ export default function TechnicalPage() {
                         <Icon size={22} style={{ color: event.accent }} />
                       </div>
                       <div>
-                        <h3 className="font-display font-bold text-xl text-ice">{event.title}</h3>
+                        <h3 className="font-display font-medium text-xl text-ice">{event.title}</h3>
                         <p className="text-ice/40 text-xs font-body mt-1">{event.tagline}</p>
                       </div>
                     </div>
@@ -170,7 +170,7 @@ export default function TechnicalPage() {
         <div className="absolute inset-0 bg-dark-800" />
         <div className="relative max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
           <SectionReveal>
-            <h2 className="font-display font-bold text-3xl sm:text-4xl text-ice mb-4">
+            <h2 className="font-display font-medium text-3xl sm:text-4xl text-ice mb-4">
               Ready to <span className="text-gradient-blue">Compete?</span>
             </h2>
             <p className="text-ice/50 font-body mb-8">

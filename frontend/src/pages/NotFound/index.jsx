@@ -17,10 +17,10 @@ export default function NotFoundPage() {
         <AurixLogo size="lg" />
 
         <div>
-          <p className="font-display text-xs tracking-widest uppercase text-electric-blue/60 mb-2">
+          <p className="font-body font-medium text-xs tracking-widest uppercase text-electric-blue/60 mb-2">
             Dimension Not Found
           </p>
-          <h1 className="font-display font-bold text-8xl sm:text-[10rem] leading-none text-gradient-blue mb-4">
+          <h1 className="font-display font-medium text-8xl sm:text-[10rem] leading-[1.05] text-gradient-blue mb-4">
             404
           </h1>
           <p className="text-ice/50 font-body max-w-sm">

@@ -43,7 +43,7 @@ export default function AboutPage() {
         <div className="grid md:grid-cols-2 gap-12">
           <SectionReveal variant="left">
             <div>
-              <h2 className="font-display font-bold text-3xl text-ice mb-4">Our Vision</h2>
+              <h2 className="font-display font-medium text-3xl text-ice mb-4">Our Vision</h2>
               <p className="text-ice/60 font-body leading-relaxed">
                 AURIX is built around the concept of the <strong className="text-electric-blue">Electric Dimension</strong> —
                 a cinematic digital world where innovation, discovery, and creativity converge.
@@ -53,7 +53,7 @@ export default function AboutPage() {
           </SectionReveal>
           <SectionReveal variant="right">
             <div>
-              <h2 className="font-display font-bold text-3xl text-ice mb-4">Two Universes</h2>
+              <h2 className="font-display font-medium text-3xl text-ice mb-4">Two Universes</h2>
               <p className="text-ice/60 font-body leading-relaxed">
                 Students can participate across two completely different competitive universes:
                 the precision-driven Technical Universe and the expressive Non-Technical Universe.
@@ -72,7 +72,7 @@ export default function AboutPage() {
             <SectionReveal key={label} variant="up">
               <div className="card-glass p-6 rounded-sm">
                 <p className="text-xs font-body tracking-widest uppercase text-electric-blue/60 mb-2">{label}</p>
-                <p className="font-display font-semibold text-ice">{value}</p>
+                <p className="font-body font-semibold text-ice">{value}</p>
               </div>
             </SectionReveal>
           ))}

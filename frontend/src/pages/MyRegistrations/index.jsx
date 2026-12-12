@@ -39,7 +39,7 @@ export default function MyRegistrationsPage() {
           <div className="flex flex-col sm:flex-row sm:items-start justify-between gap-6 mb-12">
             <div>
               <div className="label-chip mb-4">My Dashboard</div>
-              <h1 className="font-display font-bold text-4xl text-ice">
+              <h1 className="font-display font-medium text-4xl text-ice">
                 {user?.name ?? 'Participant'}<span className="text-electric-blue">.</span>
               </h1>
               <p className="text-ice/40 font-body mt-1">{user?.registerNumber ?? ''} · {user?.department ?? ''}</p>
@@ -63,7 +63,7 @@ export default function MyRegistrationsPage() {
               ].map(({ label, value }) => (
                 <div key={label}>
                   <p className="text-xs font-body tracking-widest uppercase text-electric-blue/50 mb-1">{label}</p>
-                  <p className="font-display font-semibold text-ice text-sm">{value}</p>
+                  <p className="font-body font-semibold text-ice text-sm">{value}</p>
                 </div>
               ))}
             </div>
@@ -72,7 +72,7 @@ export default function MyRegistrationsPage() {
 
         {/* Registrations */}
         <SectionReveal variant="up" delay={0.2}>
-          <h2 className="font-display font-bold text-xl text-ice mb-6">
+          <h2 className="font-display font-medium text-xl text-ice mb-6">
             Registered Events
             <span className="ml-2 text-electric-blue/60 text-base">({registrations.length})</span>
           </h2>
@@ -112,7 +112,7 @@ export default function MyRegistrationsPage() {
                   <div className="flex flex-col sm:flex-row sm:items-start justify-between gap-4">
                     <div className="flex flex-col gap-3">
                       <div className="flex items-center gap-2 flex-wrap">
-                        <span className="font-display font-bold text-ice text-lg">{reg.eventName}</span>
+                        <span className="font-display font-medium text-ice text-lg">{reg.eventName}</span>
                         <span className={`px-2 py-0.5 rounded-sm text-xs font-body
                                           ${reg.universe === 'technical'
                                             ? 'bg-electric-blue/10 text-electric-blue border border-electric-blue/20'

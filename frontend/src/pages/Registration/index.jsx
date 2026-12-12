@@ -160,7 +160,7 @@ export default function RegistrationPage() {
     return (
       <div className="pt-24 pb-20 min-h-screen flex items-center justify-center px-4">
         <div className="card-glass p-8 rounded-sm text-center max-w-md">
-          <h1 className="font-display font-bold text-2xl text-ice mb-3">Registration Universe Not Found</h1>
+          <h1 className="font-display font-medium text-2xl text-ice mb-3">Registration Universe Not Found</h1>
           <Link to="/" className="btn-primary">Return Home</Link>
         </div>
       </div>
@@ -179,7 +179,7 @@ export default function RegistrationPage() {
             style={{ border: `1px solid ${accent}40`, color: accent, background: `${accent}08` }}>
             {selectedEvent ? `${selectedEventCategory} Event` : validRouteUniverse ? `${isTech ? 'Technical' : 'Non-Technical'} Events` : 'All Events'}
           </div>
-          <h1 className="section-heading mb-2">
+          <h1 className="section-heading section-heading-compact mb-2">
             Registration<br />
             <span style={{ color: accent }}>{symposiumInfo.title}</span>
           </h1>
@@ -201,7 +201,7 @@ export default function RegistrationPage() {
               <div className="flex items-start gap-3 mb-6">
                 <CheckCircle size={22} style={{ color: accent }} className="mt-1 flex-shrink-0" />
                 <div>
-                  <h2 className="font-display font-bold text-2xl text-ice">
+                  <h2 className="font-display font-medium text-2xl text-ice">
                     {previewComplete ? 'Preview complete' : 'Review your registration'}
                   </h2>
                   <p className="text-ice/50 text-sm font-body mt-1">
@@ -282,7 +282,7 @@ export default function RegistrationPage() {
               <div className="flex flex-col gap-6">
                 {eventGroups.map(({ category, label, events: groupEvents }) => (
                   <fieldset key={category} className="min-w-0">
-                    <legend className="font-display font-semibold text-ice mb-3">
+                    <legend className="font-body font-medium text-ice mb-3">
                       {label} <span className="text-ice/35 text-sm">({groupEvents.length})</span>
                     </legend>
                     <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
@@ -303,7 +303,7 @@ export default function RegistrationPage() {
                           <span className="block text-[10px] tracking-widest uppercase mb-2" style={{ color: event.accent }}>
                             {category === 'technical' ? 'Technical' : 'Non-Technical'}
                           </span>
-                          <span className="block font-display font-semibold break-words">{event.title}</span>
+                          <span className="block font-display font-medium break-words">{event.title}</span>
                           {event.isEsports && (
                             <span className="block text-xs text-coral/60 mt-2">{event.registrationInstructions}</span>
                           )}
