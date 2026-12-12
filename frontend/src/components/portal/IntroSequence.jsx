@@ -58,7 +58,7 @@ export default function IntroSequence({ onComplete }) {
       gsap.killTweensOf(containerRef.current)
       exitTweenRef.current = gsap.to(containerRef.current, {
         opacity: 0,
-        duration: 0.35,
+        duration: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 0.12 : 0.35,
         ease: 'power2.inOut',
         onComplete: () => {
           sessionStorage.setItem('aurix_intro_seen', '1')
@@ -73,6 +73,18 @@ export default function IntroSequence({ onComplete }) {
 
   useEffect(() => {
     if (!mounted) return
+
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      const ctx = gsap.context(() => {
+        gsap.set(particlesRef.current, { opacity: 0 })
+        gsap.set(ringsRef.current, { scale: 1, opacity: 0.22, rotation: 0 })
+        gsap.set(coreRef.current, { scale: 1, opacity: 1 })
+        gsap.set(logoRef.current, { y: 0, opacity: 1, clearProps: 'clipPath' })
+        gsap.set(taglineRef.current?.querySelectorAll('.intro-word'), { y: 0, opacity: 1 })
+        gsap.set(barFillRef.current, { scaleX: 1 })
+      }, containerRef)
+      return () => ctx.revert()
+    }
 
     const ctx = gsap.context(() => {
       const tl = gsap.timeline()

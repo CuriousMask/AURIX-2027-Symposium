@@ -68,6 +68,13 @@ function HeroSection() {
 
   useEffect(() => {
     if (!heroRef.current) return
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      gsap.set(heroRef.current.querySelectorAll('.hero-chip, .hero-word, .hero-sub, .hero-count, .hero-cta'), {
+        opacity: 1,
+        clearProps: 'transform',
+      })
+      return
+    }
     const ctx = gsap.context(() => {
       gsap.timeline({ delay: 0.2 })
         .fromTo('.hero-chip',    { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: 0.5, ease: 'power3.out' })

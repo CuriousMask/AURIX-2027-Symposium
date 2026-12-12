@@ -1,5 +1,6 @@
 import React, { Suspense, lazy } from "react";
 import { BrowserRouter, Routes, Route } from "react-router-dom";
+import { MotionConfig } from "framer-motion";
 import { AuthProvider } from "./context/AuthContext";
 import { DimensionProvider } from "./context/DimensionContext";
 import MainLayout from "./layouts/MainLayout";
@@ -35,63 +36,65 @@ function PageLoader() {
 
 export default function App() {
   return (
-    <BrowserRouter>
-      <AuthProvider>
-        <DimensionProvider>
-          <Suspense fallback={<PageLoader />}>
-            <Routes>
-              <Route element={<MainLayout />}>
-                {/* ── Public routes ────────────────────── */}
-                <Route path="/" element={<HomePage />} />
-                <Route path="/about" element={<AboutPage />} />
+    <MotionConfig reducedMotion="user">
+      <BrowserRouter>
+        <AuthProvider>
+          <DimensionProvider>
+            <Suspense fallback={<PageLoader />}>
+              <Routes>
+                <Route element={<MainLayout />}>
+                  {/* ── Public routes ────────────────────── */}
+                  <Route path="/" element={<HomePage />} />
+                  <Route path="/about" element={<AboutPage />} />
 
-                {/* Technical Universe */}
-                <Route path="/technical" element={<TechnicalPage />} />
-                <Route
-                  path="/technical/events/:eventId"
-                  element={<EventDetailsPage universe="technical" />}
-                />
+                  {/* Technical Universe */}
+                  <Route path="/technical" element={<TechnicalPage />} />
+                  <Route
+                    path="/technical/events/:eventId"
+                    element={<EventDetailsPage universe="technical" />}
+                  />
 
-                {/* Non-Technical Universe */}
-                <Route path="/non-technical" element={<NonTechnicalPage />} />
-                <Route
-                  path="/non-technical/events/:eventId"
-                  element={<EventDetailsPage universe="non-technical" />}
-                />
-                <Route
-                  path="/fun/events/:eventId"
-                  element={<EventDetailsPage universe="fun" />}
-                />
+                  {/* Non-Technical Universe */}
+                  <Route path="/non-technical" element={<NonTechnicalPage />} />
+                  <Route
+                    path="/non-technical/events/:eventId"
+                    element={<EventDetailsPage universe="non-technical" />}
+                  />
+                  <Route
+                    path="/fun/events/:eventId"
+                    element={<EventDetailsPage universe="fun" />}
+                  />
 
-                {/* Supporting pages */}
-                <Route path="/schedule" element={<SchedulePage />} />
-                <Route path="/contact" element={<ContactPage />} />
+                  {/* Supporting pages */}
+                  <Route path="/schedule" element={<SchedulePage />} />
+                  <Route path="/contact" element={<ContactPage />} />
 
-                {/* Auth & registration */}
-                <Route path="/login" element={<LoginPage />} />
-                <Route path="/signup" element={<SignupPage />} />
-                <Route
-                  path="/complete-profile"
-                  element={<CompleteProfilePage />}
-                />
-                <Route path="/register" element={<RegistrationPage />} />
-                <Route
-                  path="/register/:universe"
-                  element={<RegistrationPage />}
-                />
-                <Route
-                  path="/my-registrations"
-                  element={<MyRegistrationsPage />}
-                />
+                  {/* Auth & registration */}
+                  <Route path="/login" element={<LoginPage />} />
+                  <Route path="/signup" element={<SignupPage />} />
+                  <Route
+                    path="/complete-profile"
+                    element={<CompleteProfilePage />}
+                  />
+                  <Route path="/register" element={<RegistrationPage />} />
+                  <Route
+                    path="/register/:universe"
+                    element={<RegistrationPage />}
+                  />
+                  <Route
+                    path="/my-registrations"
+                    element={<MyRegistrationsPage />}
+                  />
 
-                {/* Fallback */}
-                <Route path="/404" element={<NotFoundPage />} />
-                <Route path="*" element={<NotFoundPage />} />
-              </Route>
-            </Routes>
-          </Suspense>
-        </DimensionProvider>
-      </AuthProvider>
-    </BrowserRouter>
+                  {/* Fallback */}
+                  <Route path="/404" element={<NotFoundPage />} />
+                  <Route path="*" element={<NotFoundPage />} />
+                </Route>
+              </Routes>
+            </Suspense>
+          </DimensionProvider>
+        </AuthProvider>
+      </BrowserRouter>
+    </MotionConfig>
   );
 }

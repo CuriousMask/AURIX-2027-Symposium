@@ -22,6 +22,8 @@ export default function Navbar() {
   const [hideNav,    setHideNav]    = useState(false)
 
   const headerRef   = useRef(null)
+  const menuTriggerRef = useRef(null)
+  const mobilePanelRef = useRef(null)
   const prevY       = useRef(0)
   const hasRevealed = useRef(false)
   const pendingMobileNavigationRef = useRef(null)
@@ -49,19 +51,61 @@ export default function Navbar() {
 
   useEffect(() => {
     if (!mobileOpen) return
-    const closeOnEscape = (event) => {
-      if (event.key !== 'Escape') return
-      pendingMobileNavigationRef.current = null
-      setMobileOpen(false)
+    const previousOverflow = document.body.style.overflow
+    const menuTrigger = menuTriggerRef.current
+    document.body.style.overflow = 'hidden'
+
+    const focusableElements = () => Array.from(
+      mobilePanelRef.current?.querySelectorAll('a[href], button:not([disabled]), [tabindex]:not([tabindex="-1"])') ?? []
+    ).filter(element => element.getClientRects().length > 0)
+
+    const focusFrame = window.requestAnimationFrame(() => {
+      focusableElements()[0]?.focus()
+    })
+
+    const handleMenuKeyDown = (event) => {
+      if (event.key === 'Escape') {
+        event.preventDefault()
+        pendingMobileNavigationRef.current = null
+        setMobileOpen(false)
+        return
+      }
+
+      if (event.key !== 'Tab') return
+
+      const focusable = focusableElements()
+      const first = focusable[0]
+      const last = focusable[focusable.length - 1]
+      if (!first || !last) {
+        event.preventDefault()
+      } else if (event.shiftKey && (document.activeElement === first || !mobilePanelRef.current?.contains(document.activeElement))) {
+        event.preventDefault()
+        last.focus()
+      } else if (!event.shiftKey && (document.activeElement === last || !mobilePanelRef.current?.contains(document.activeElement))) {
+        event.preventDefault()
+        first.focus()
+      }
     }
-    window.addEventListener('keydown', closeOnEscape)
-    return () => window.removeEventListener('keydown', closeOnEscape)
+
+    window.addEventListener('keydown', handleMenuKeyDown)
+    return () => {
+      window.cancelAnimationFrame(focusFrame)
+      window.removeEventListener('keydown', handleMenuKeyDown)
+      document.body.style.overflow = previousOverflow
+      if (!pendingMobileNavigationRef.current) {
+        window.requestAnimationFrame(() => menuTrigger?.focus())
+      }
+    }
   }, [mobileOpen])
 
   // ── GSAP entrance reveal (fires once) ─────────────────────────────
   useEffect(() => {
     if (hasRevealed.current || !headerRef.current) return
     hasRevealed.current = true
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      gsap.set(headerRef.current, { y: 0, opacity: 1 })
+      return
+    }
     gsap.fromTo(headerRef.current,
       { y: -80, opacity: 0 },
       { y: 0, opacity: 1, duration: 0.65, ease: 'power3.out', delay: 0.15 }
@@ -261,6 +305,7 @@ export default function Navbar() {
 
           {/* Mobile hamburger */}
           <button
+            ref={menuTriggerRef}
             onClick={() => {
               pendingMobileNavigationRef.current = null
               setMobileOpen(v => !v)
@@ -297,6 +342,9 @@ export default function Navbar() {
             exit={{ opacity: 0 }}
             transition={{ duration: 0.2 }}
             className="fixed inset-0 z-40 lg:hidden"
+            role="dialog"
+            aria-modal="true"
+            aria-label="Mobile navigation"
           >
             {/* Backdrop */}
             <motion.div
@@ -312,6 +360,7 @@ export default function Navbar() {
 
             {/* Panel */}
             <motion.nav
+              ref={mobilePanelRef}
               className="absolute top-0 right-0 h-full w-72 flex flex-col pt-20 pb-8 px-5"
               style={{ background: '#0D1121', borderLeft: '1px solid rgba(255,255,255,0.06)' }}
               initial={{ x: '100%' }}

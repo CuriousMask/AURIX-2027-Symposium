@@ -46,6 +46,7 @@ export default function ScrollRevealSection({
   useEffect(() => {
     const el = ref.current
     if (!el) return
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
 
     const target = staggerChildren ? el.querySelectorAll(staggerChildren) : el
     let revealTween

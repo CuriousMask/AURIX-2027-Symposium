@@ -393,7 +393,7 @@ export default function RegistrationPage() {
                           {i === 0 ? 'Team Leader' : `Member ${i + 1}`}
                         </span>
                         {i > 0 && (
-                          <button type="button" onClick={() => removeMember(i)}
+                          <button type="button" onClick={() => removeMember(i)} aria-label={`Remove team member ${i + 1}`}
                             className="text-ice/30 hover:text-red-400">
                             <Minus size={12} />
                           </button>

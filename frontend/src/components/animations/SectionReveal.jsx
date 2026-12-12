@@ -1,5 +1,5 @@
 import React from 'react'
-import { motion } from 'framer-motion'
+import { motion, useReducedMotion } from 'framer-motion'
 import { useInView } from 'framer-motion'
 import { useRef } from 'react'
 
@@ -32,16 +32,17 @@ export default function SectionReveal({
 }) {
   const ref = useRef(null)
   const isInView = useInView(ref, { once, amount: threshold })
+  const prefersReducedMotion = useReducedMotion()
   const MotionTag = motion[Tag] ?? motion.div
 
   return (
     <MotionTag
       ref={ref}
       className={className}
-      initial="hidden"
-      animate={isInView ? 'visible' : 'hidden'}
+      initial={prefersReducedMotion ? false : 'hidden'}
+      animate={prefersReducedMotion || isInView ? 'visible' : 'hidden'}
       variants={variants[variant]}
-      transition={{ duration: 0.7, ease: [0.0, 0.0, 0.2, 1.0], delay }}
+      transition={{ duration: prefersReducedMotion ? 0.12 : 0.7, ease: [0.0, 0.0, 0.2, 1.0], delay: prefersReducedMotion ? 0 : delay }}
     >
       {children}
     </MotionTag>
