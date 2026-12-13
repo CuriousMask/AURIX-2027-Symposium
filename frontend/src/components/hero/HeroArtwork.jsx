@@ -34,6 +34,44 @@ export default function HeroArtwork({ planetSlot = null }) {
           </g>
         </g>
 
+        {!planetSlot && (
+          <g className="hero-fallback-icons" fill="none" strokeLinecap="round" strokeLinejoin="round">
+            <g transform="translate(460 246)" stroke="#00E5CC" strokeWidth="5">
+              <rect x="-18" y="-15" width="36" height="31" rx="8" fill="#0E0720" />
+              <path d="M0-15v-9m-6 28h12" stroke="#FFD60A" />
+              <circle cx="-7" cy="-2" r="2" fill="#FF2E88" stroke="none" />
+              <circle cx="7" cy="-2" r="2" fill="#FF2E88" stroke="none" />
+            </g>
+            <g transform="translate(520 250)" stroke="#FF2E88" strokeWidth="5">
+              <path d="M-25-10q-8 0-10 15l-4 17q-1 7 6 6l12-12h24l12 12q7 1 6-6l-4-17q-3-15-10-15z" fill="#0E0720" />
+              <path d="M-20 1h12m-6-6v12" stroke="#00E5CC" />
+              <circle cx="18" cy="-1" r="3" fill="#FFD60A" stroke="none" />
+              <circle cx="26" cy="7" r="3" fill="#00E5CC" stroke="none" />
+            </g>
+            <g transform="translate(580 275)" strokeWidth="6">
+              <path d="m-20-18-14 18 14 18" stroke="#00E5CC" />
+              <path d="m20-18 14 18-14 18M8-22-8 22" stroke="#FF2E88" />
+            </g>
+            <g transform="translate(460 320)" stroke="#FFF7FB" strokeWidth="5">
+              <path d="M-22-18h44l-4 28q-18 18-36 0z" fill="#FFD60A" />
+              <path d="M-22-12h-12q0 18 20 20m48-20h12q0 18-20 20M0 12v15m-14 0h28" stroke="#00E5CC" />
+            </g>
+            <g transform="translate(520 330) rotate(-35)" stroke="#FFF7FB" strokeWidth="5">
+              <rect x="-12" y="-29" width="24" height="52" rx="12" fill="#FF2E88" />
+              <circle cy="-10" r="6" fill="#00E5CC" stroke="none" />
+              <path d="m-12 8-12 17 12-4m12-13 12 17-12-4M-5 24 0 34l5-10" stroke="#FFD60A" />
+            </g>
+            <g transform="translate(580 330)" stroke="#FFF7FB" strokeWidth="5">
+              <rect x="-11" y="-28" width="22" height="44" rx="11" fill="#FF2E88" />
+              <path d="M-23 3a23 23 0 0 0 46 0M0 26v12m-13 0h26" stroke="#00E5CC" />
+            </g>
+            <g transform="translate(520 384)" stroke="#FF2E88" strokeWidth="5">
+              <path d="M9-26v38q-8-8-17-2-12 8-5 17 9 10 22-1V-9l20 7v-14z" />
+              <circle cx="-7" cy="25" r="6" fill="#00E5CC" stroke="none" />
+            </g>
+          </g>
+        )}
+
         <g className="hero-sparks" fill="#FFD60A">
           <path d="M394 118l6 14 14 6-14 6-6 14-6-14-14-6 14-6z" />
           <path d="M670 154l4 10 10 4-10 4-4 10-4-10-10-4 10-4z" />

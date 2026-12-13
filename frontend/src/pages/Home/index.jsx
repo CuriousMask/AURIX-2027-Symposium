@@ -1,4 +1,4 @@
-import React, { useState, useEffect, useRef, lazy, Suspense } from 'react'
+import React, { useState, useEffect, useRef, useCallback, lazy, Suspense } from 'react'
 import { Link } from 'react-router-dom'
 import { motion, useScroll, useTransform, useReducedMotion, AnimatePresence } from 'framer-motion'
 import { gsap } from 'gsap'
@@ -67,6 +67,7 @@ function HeroSection() {
   const heroRef = useRef(null)
   const [loadPlanet, setLoadPlanet] = useState(false)
   const [showPlanet, setShowPlanet] = useState(true)
+  const handlePlanetFallback = useCallback(() => setShowPlanet(false), [])
   const reduceMotion = useReducedMotion()
   const { scrollYProgress } = useScroll({ target: heroRef, offset: ['start start', 'end start'] })
   const portalY = useTransform(scrollYProgress, [0, 1], ['0%', '28%'])
@@ -108,7 +109,7 @@ function HeroSection() {
         <HeroArtwork planetSlot={
           showPlanet && loadPlanet ? (
             <Suspense fallback={null}>
-              <PlanetScene onFallback={() => setShowPlanet(false)} />
+              <PlanetScene onFallback={handlePlanetFallback} />
             </Suspense>
           ) : null
         } />
