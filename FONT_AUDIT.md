@@ -10,12 +10,11 @@ Audit captured before changing typography. Computed samples were inspected with 
 | `frontend/src/styles/globals.css` | Space Grotesk, Inter | Global declarations and utility classes referenced both families. |
 | `frontend/tailwind.config.js` | Space Grotesk, Inter | `fontFamily.display` and `fontFamily.body` mapped to the old families. |
 | `frontend/src/components/common/AurixLogo.jsx` | Space Grotesk | Inline SVG `fontFamily` set the wordmark family. |
-| `frontend/src/components/animations/SectionReveal.jsx` | System font stack | Inline font-family fallback; not a separately loaded web font. |
 | `frontend/src/` | `font-display` utility | Used on headings as well as body copy, labels, and buttons; each use needs to follow its semantic role. |
 | `frontend/package.json` and lock file | None before this change | No font packages were present at baseline. |
 | Icon package | `lucide-react` | SVG icon library, not a text font; retained unchanged. |
 
-No other HTML entry files, font provider links, `@font-face` declarations, or text-font packages were found at baseline.
+No inline JavaScript `fontFamily` styles, other HTML entry files, font provider links, `@font-face` declarations, or text-font packages were found at baseline.
 
 ## Computed-style samples
 

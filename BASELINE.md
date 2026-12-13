@@ -4,6 +4,8 @@
 - Commands: `npm install`, `npm run dev`, `npm run build`, `npm run lint`
 - Baseline build: PASS
 - Baseline lint: PASS
+- Baseline tests: NOT TESTED - no test script or test suite is configured in frontend/package.json
+- Baseline automated browser verification: NOT TESTED - no browser automation integration was available during baseline capture
 - Event date: 30 January 2027 (from `symposiumInfo.eventDate.iso`)
 - Backend: not present; frontend API proxy targets `/api`
 - Test accounts: none provided
