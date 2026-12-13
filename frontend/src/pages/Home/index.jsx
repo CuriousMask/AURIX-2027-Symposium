@@ -1,6 +1,6 @@
 import React, { useState, useEffect, useRef, lazy, Suspense } from 'react'
 import { Link } from 'react-router-dom'
-import { motion, useScroll, useTransform, AnimatePresence } from 'framer-motion'
+import { motion, useScroll, useTransform, useReducedMotion, AnimatePresence } from 'framer-motion'
 import { gsap } from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
 import {
@@ -67,6 +67,7 @@ function HeroSection() {
   const heroRef = useRef(null)
   const [loadPlanet, setLoadPlanet] = useState(false)
   const [showPlanet, setShowPlanet] = useState(true)
+  const reduceMotion = useReducedMotion()
   const { scrollYProgress } = useScroll({ target: heroRef, offset: ['start start', 'end start'] })
   const portalY = useTransform(scrollYProgress, [0, 1], ['0%', '28%'])
   const heroO   = useTransform(scrollYProgress, [0, 0.65], [1, 0])
@@ -103,7 +104,7 @@ function HeroSection() {
   return (
     <section ref={heroRef} className="aurix-hero relative min-h-screen overflow-hidden">
       <div className="absolute inset-0" style={{ background: 'var(--color-bg)' }} />
-      <motion.div className="absolute inset-0 pointer-events-none" style={{ y: portalY }}>
+      <motion.div className="absolute inset-0 pointer-events-none aurix-hero__art-layer" style={{ y: reduceMotion ? 0 : portalY }}>
         <HeroArtwork planetSlot={
           showPlanet && loadPlanet ? (
             <Suspense fallback={null}>
@@ -112,9 +113,9 @@ function HeroSection() {
           ) : null
         } />
       </motion.div>
-      <div className="absolute inset-0 pointer-events-none" style={{ background: 'linear-gradient(90deg, rgba(14,7,32,.96) 0%, rgba(14,7,32,.72) 42%, rgba(14,7,32,.18) 78%, rgba(14,7,32,.62) 100%)' }} />
+      <div className="absolute inset-0 pointer-events-none aurix-hero__scrim" />
 
-      <motion.div className="aurix-hero__content relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8" style={{ opacity: heroO }}>
+      <motion.div className="aurix-hero__content relative z-[2] max-w-7xl mx-auto px-4 sm:px-6 lg:px-8" style={{ opacity: reduceMotion ? 1 : heroO }}>
         <div className="aurix-hero__copy">
           <div className="hero-chip mb-6 opacity-0">
             <span className="label-chip">
@@ -147,7 +148,7 @@ function HeroSection() {
       </motion.div>
 
       <motion.div className="absolute bottom-8 left-1/2 -translate-x-1/2 flex flex-col items-center gap-1.5"
-        animate={{ y: [0, 7, 0] }} transition={{ duration: 2.2, repeat: Infinity }}>
+        animate={reduceMotion ? false : { y: [0, 7, 0] }} transition={{ duration: 2.2, repeat: Infinity }}>
         <span className="text-xs font-body tracking-widest uppercase" style={{ color: 'rgba(244,245,250,0.2)' }}>Scroll</span>
         <ChevronDown size={14} style={{ color: 'rgba(244,245,250,0.2)' }} />
       </motion.div>

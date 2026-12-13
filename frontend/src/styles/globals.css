@@ -628,6 +628,14 @@ textarea:focus {
   background: var(--bg);
 }
 
+.aurix-hero__art-layer {
+  z-index: 1;
+}
+
+.aurix-hero__scrim {
+  background: linear-gradient(90deg, rgba(14,7,32,.96) 0%, rgba(14,7,32,.72) 42%, rgba(14,7,32,.18) 78%, rgba(14,7,32,.62) 100%);
+}
+
 .aurix-hero__content {
   width: 100%;
   padding-top: 96px;
@@ -827,11 +835,26 @@ textarea:focus {
 
 @media (max-width: 767px) {
   .aurix-hero {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
     min-height: 844px;
     height: auto;
   }
 
+  .aurix-hero > * {
+    grid-area: 1 / 1;
+  }
+
+  .aurix-hero__scrim {
+    z-index: 1;
+    background:
+      linear-gradient(180deg, rgba(14,7,32,.85) 0%, rgba(14,7,32,.85) 58%, rgba(14,7,32,.4) 100%),
+      linear-gradient(90deg, rgba(14,7,32,.85) 0%, rgba(14,7,32,0) 100%);
+  }
+
   .aurix-hero__content {
+    min-width: 0;
+    z-index: 2;
     min-height: 844px;
     display: flex;
     align-items: flex-start;
@@ -848,16 +871,22 @@ textarea:focus {
   }
 
   .hero-artwork__scene {
-    right: -58%;
-    top: 66%;
-    width: 145vw;
-    height: 58vh;
-    opacity: 0.82;
+    right: -40%;
+    top: 0;
+    width: 140%;
+    height: 100%;
+    object-fit: cover;
+    object-position: right center;
+    transform: none;
+  }
+
+  .hero-artwork {
+    opacity: 0.42;
   }
 
   .hero-planet-canvas {
     right: -12%;
-    top: 66%;
+    top: 48%;
     width: 82vw;
     height: 48vh;
   }
