@@ -41,7 +41,7 @@ export default function NonTechnicalPage() {
           />
         </div>
 
-        <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-28">
+        <div className="relative w-full min-w-0 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-28">
           <SectionReveal variant="left">
             <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-body
                             font-medium tracking-widest uppercase mb-6"
@@ -51,9 +51,9 @@ export default function NonTechnicalPage() {
           </SectionReveal>
           <SectionReveal variant="left" delay={0.1}>
             <h1 className="font-display font-medium leading-[1.05] tracking-tightest mb-6">
-              <span className="block text-5xl sm:text-7xl text-gradient-creative">Expression.</span>
-              <span className="block text-5xl sm:text-7xl text-ice">Creativity.</span>
-              <span className="block text-5xl sm:text-7xl text-ice/40">Entertainment.</span>
+              <span className="block text-[clamp(1.875rem,9vw,3rem)] sm:text-7xl text-gradient-creative">Expression.</span>
+              <span className="block text-[clamp(1.875rem,9vw,3rem)] sm:text-7xl text-ice">Creativity.</span>
+              <span className="block text-[clamp(1.875rem,9vw,3rem)] sm:text-7xl text-ice/40">Entertainment.</span>
             </h1>
           </SectionReveal>
           <SectionReveal variant="left" delay={0.2}>
@@ -84,7 +84,7 @@ export default function NonTechnicalPage() {
               <SectionReveal key={event.id} variant="up">
                 <Link
                   to={`/non-technical/events/${event.slug}`}
-                  className="block relative overflow-hidden rounded-sm p-8 sm:p-12 group"
+                  className="event-content-card block relative rounded-sm p-8 sm:p-12 group"
                   style={{
                     background: 'linear-gradient(135deg, rgba(255,107,107,0.08) 0%, rgba(224,57,155,0.05) 100%)',
                     border: '1px solid rgba(255,107,107,0.25)',
@@ -98,13 +98,13 @@ export default function NonTechnicalPage() {
                       backgroundImage: 'repeating-linear-gradient(45deg, #FF6B6B 0, #FF6B6B 1px, transparent 0, transparent 50%)',
                       backgroundSize: '10px 10px',
                     }} />
-                  <div className="relative z-10 flex flex-col sm:flex-row sm:items-center justify-between gap-6">
-                    <div className="flex items-center gap-6">
+                  <div className="relative z-10 flex min-w-0 flex-col sm:flex-row sm:items-center justify-between gap-6">
+                    <div className="flex min-w-0 items-center gap-6">
                       <div className="w-16 h-16 rounded-sm flex items-center justify-center flex-shrink-0"
                         style={{ background: 'rgba(255,107,107,0.15)', border: '1px solid rgba(255,107,107,0.3)' }}>
                         <Gamepad2 size={28} className="text-coral" />
                       </div>
-                      <div>
+                      <div className="min-w-0">
                         <div className="label-chip mb-2"
                           style={{ borderColor: 'rgba(255,107,107,0.4)', color: '#FF6B6B' }}>
                           Featured Event
@@ -113,7 +113,7 @@ export default function NonTechnicalPage() {
                         <p className="text-ice/50 font-body mt-1">{event.tagline}</p>
                       </div>
                     </div>
-                    <div className="flex flex-col gap-3 sm:items-end">
+                    <div className="flex min-w-0 flex-col gap-3 sm:items-end">
                       <p className="text-xs font-body text-coral/70 leading-relaxed border border-coral/20
                                     p-3 rounded-sm bg-coral/5 max-w-xs">
                         {event.esportsNote}
@@ -142,7 +142,7 @@ export default function NonTechnicalPage() {
                   <motion.div key={event.id} variants={staggerFadeUp} className="h-full">
                     <Link
                       to={`/non-technical/events/${event.slug}`}
-                      className="block relative h-full min-h-[18rem] overflow-hidden rounded-sm p-7 group transition-all duration-500"
+                      className="event-content-card block relative h-full min-h-[18rem] rounded-sm p-7 group transition-all duration-500"
                       style={{
                         background: `linear-gradient(135deg, ${event.accent}08 0%, ${event.accent}03 100%)`,
                         border: `1px solid ${event.accent}25`,
@@ -159,7 +159,7 @@ export default function NonTechnicalPage() {
                         transition={{ duration: 5 + i, repeat: Infinity, ease: 'easeInOut' }}
                       />
 
-                      <div className="relative z-10 h-full flex flex-col">
+                      <div className="relative z-10 h-full min-w-0 flex flex-col">
                         <div className="w-11 h-11 rounded-full flex items-center justify-center mb-4"
                           style={{ background: `${event.accent}15`, border: `1px solid ${event.accent}30` }}>
                           <Icon size={20} style={{ color: event.accent }} />

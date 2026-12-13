@@ -160,12 +160,12 @@ function HeroSection() {
 /* ── ABOUT ────────────────────────────────────────────────────────────── */
 function AboutSection() {
   return (
-    <section className="relative py-28 overflow-hidden">
+    <section className="home-about relative py-28 overflow-hidden">
       <div className="absolute inset-0" style={{ background: 'rgba(13,17,33,0.6)' }} />
       <div className="absolute left-0 top-0 w-1/2 h-full pointer-events-none" style={{ background: 'radial-gradient(ellipse at left top, rgba(84,43,206,0.1) 0%, transparent 60%)' }} />
-      <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="grid lg:grid-cols-2 gap-16 items-center">
-          <div>
+      <div className="home-about__inner relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div className="home-about__grid grid lg:grid-cols-2 gap-16 items-center">
+          <div className="home-about__copy min-w-0">
             <ScrollRevealSection variant="left"><div className="label-chip mb-6">About AURIX</div></ScrollRevealSection>
             <ScrollRevealSection variant="left" delay={0.08}>
               <h2 className="section-heading mb-6">The Electric<br /><span className="text-gradient-blue">Dimension</span></h2>
@@ -197,9 +197,9 @@ function AboutSection() {
               <div className="mt-8"><Link to="/about" className="btn-secondary">Learn More <ArrowRight size={14} /></Link></div>
             </ScrollRevealSection>
           </div>
-          <ScrollRevealSection variant="scale" delay={0.1}>
+          <ScrollRevealSection variant="scale" delay={0.1} className="home-about__scene">
             <div className="relative flex items-center justify-center h-80 lg:h-96">
-              <PortalScene size={360} variant="mini" />
+              <PortalScene size={360} variant="mini" className="home-about__portal" />
             </div>
           </ScrollRevealSection>
         </div>
@@ -420,7 +420,7 @@ function NonTechnicalPreview() {
           {nonTechnicalEvents.filter(e => e.isEsports).map(event => (
             <motion.div key={event.id} variants={staggerFadeUp}>
               <Link to={`/non-technical/events/${event.slug}`}
-                className="block relative event-card p-6 h-full overflow-hidden group"
+                className="block relative event-card p-6 h-full group"
                 style={{ background: 'rgba(255,107,107,0.05)', borderColor: 'rgba(255,107,107,0.28)' }}>
                 {event.image && <img src={event.image} alt="" className="w-full aspect-video object-cover rounded-sm mb-5" />}
                 <div className="home-card-icon">

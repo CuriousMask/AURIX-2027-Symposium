@@ -45,7 +45,7 @@ export default function TechnicalPage() {
           ))}
         </div>
 
-        <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-28">
+        <div className="relative w-full min-w-0 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-28">
           <SectionReveal variant="left">
             <div className="label-chip mb-6"
               style={{ borderColor: 'rgba(22,119,255,0.4)', color: '#1677FF' }}>
@@ -54,9 +54,9 @@ export default function TechnicalPage() {
           </SectionReveal>
           <SectionReveal variant="left" delay={0.1}>
             <h1 className="font-display font-medium leading-[1.05] tracking-tightest mb-6">
-              <span className="block text-5xl sm:text-7xl text-ice">Precision.</span>
-              <span className="block text-5xl sm:text-7xl text-gradient-blue">Intelligence.</span>
-              <span className="block text-5xl sm:text-7xl text-ice/50">Innovation.</span>
+              <span className="block text-[clamp(1.875rem,9vw,3rem)] sm:text-7xl text-ice">Precision.</span>
+              <span className="block text-[clamp(1.875rem,9vw,3rem)] sm:text-7xl text-gradient-blue">Intelligence.</span>
+              <span className="block text-[clamp(1.875rem,9vw,3rem)] sm:text-7xl text-ice/50">Innovation.</span>
             </h1>
           </SectionReveal>
           <SectionReveal variant="left" delay={0.2}>
@@ -101,7 +101,7 @@ export default function TechnicalPage() {
                 >
                   <Link
                     to={`/technical/events/${event.slug}`}
-                    className="block relative overflow-hidden rounded-sm p-8
+                    className="event-content-card block relative rounded-sm p-8
                                border transition-all duration-500"
                     style={{
                       background: 'rgba(22,119,255,0.03)',
@@ -123,12 +123,12 @@ export default function TechnicalPage() {
                     <div className="h-px w-16 mb-6"
                       style={{ background: event.accent }} />
 
-                    <div className="flex items-start gap-4 mb-6">
+                    <div className="flex items-start gap-4 mb-6 min-w-0">
                       <div className="w-12 h-12 rounded-sm flex items-center justify-center flex-shrink-0"
                         style={{ background: `${event.accent}10`, border: `1px solid ${event.accent}25` }}>
                         <Icon size={22} style={{ color: event.accent }} />
                       </div>
-                      <div>
+                      <div className="min-w-0 flex-1">
                         <h3 className="font-display font-medium text-xl text-ice">{event.title}</h3>
                         <p className="text-ice/40 text-xs font-body mt-1">{event.tagline}</p>
                       </div>
@@ -138,8 +138,8 @@ export default function TechnicalPage() {
                       {event.coming_soon ? 'Details will be announced soon.' : event.description}
                     </p>
 
-                    <div className="flex items-center justify-between">
-                      <div className="flex flex-wrap gap-2">
+                    <div className="flex flex-wrap items-center justify-between gap-3">
+                      <div className="flex min-w-0 flex-wrap gap-2">
                         {event.participationType !== 'TBD' && (
                           <span className="text-xs font-body px-2 py-0.5 rounded-sm border"
                             style={{ borderColor: `${event.accent}25`, color: event.accent }}>

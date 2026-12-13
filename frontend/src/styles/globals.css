@@ -374,9 +374,12 @@
 
   /* Event card base */
   .event-card {
-    @apply relative overflow-hidden rounded-sm backdrop-blur-sm transition-all duration-500;
+    @apply relative rounded-sm backdrop-blur-sm transition-all duration-500;
     border: 1px solid rgba(255,255,255,0.08);
     background: rgba(13,17,33,0.6);
+    min-width: 0;
+    max-width: 100%;
+    overflow-wrap: anywhere;
   }
   .event-card:hover {
     @apply -translate-y-1;
@@ -526,9 +529,9 @@ a, button, input, select, textarea { outline-offset: 2px; }
   color: var(--color-text);
 }
 
-@media (max-width: 359px) {
+@media (max-width: 479px) {
   .section-heading-compact {
-    font-size: 2.125rem;
+    font-size: clamp(2.125rem, 9vw, 2.5rem);
   }
 }
 
@@ -750,6 +753,16 @@ textarea:focus {
   pointer-events: none;
 }
 
+@media (min-width: 1280px) {
+  .hero-artwork__scene {
+    width: min(76vw, 1100px);
+  }
+
+  .hero-planet-canvas {
+    right: 15%;
+  }
+}
+
 .hero-rings {
   transform-origin: 520px 300px;
   animation: hero-ring-rotate 24s linear infinite;
@@ -834,7 +847,80 @@ textarea:focus {
   padding-top: 16px;
 }
 
+.event-content-card,
+.event-card :where(h1, h2, h3, p, span),
+.event-content-card :where(h1, h2, h3, p, span) {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.event-content-card {
+  min-width: 0;
+  max-width: 100%;
+  overflow-wrap: anywhere;
+}
+
+.home-about__scene {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.about-page__sphere > div,
+.about-page__sphere svg {
+  max-width: 100%;
+}
+
 @media (max-width: 767px) {
+  .home-about__grid {
+    display: block;
+    position: relative;
+  }
+
+  .home-about__copy {
+    position: relative;
+    z-index: 1;
+  }
+
+  .home-about__scene {
+    position: absolute;
+    top: 0;
+    right: -70px;
+    z-index: 0;
+    width: clamp(220px, 70vw, 290px);
+    height: clamp(220px, 70vw, 290px);
+    opacity: 0.19;
+    pointer-events: none;
+  }
+
+  .home-about__scene > div {
+    width: 100%;
+    height: 100%;
+  }
+
+  .home-about__portal,
+  .home-about__portal svg {
+    width: 100% !important;
+    height: 100% !important;
+  }
+
+  .about-page__sphere {
+    right: -1rem;
+    width: clamp(160px, 54vw, 250px);
+    padding-right: 0;
+    opacity: 0.16;
+  }
+
+  .about-page__sphere > div {
+    width: 100% !important;
+    height: auto !important;
+  }
+
+  .about-page__sphere svg {
+    width: 100%;
+    height: auto;
+  }
+
   .aurix-hero {
     display: grid;
     grid-template-columns: minmax(0, 1fr);
@@ -906,13 +992,6 @@ textarea:focus {
 
   .aurix-hero__countdown {
     margin-top: 10px;
-  }
-}
-
-@media (max-width: 429px) {
-  .aurix-hero__tagline-secondary,
-  .aurix-hero__college {
-    display: none;
   }
 }
 

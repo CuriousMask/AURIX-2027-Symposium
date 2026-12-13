@@ -16,10 +16,10 @@ export default function AboutPage() {
       <section className="relative min-h-[50vh] flex items-center overflow-hidden">
         <div className="absolute inset-0 bg-dark-700" />
         <div className="absolute inset-0 bg-tech-grid opacity-40" />
-        <div className="absolute right-0 top-0 h-full w-1/2 flex items-center justify-end pr-8 pointer-events-none opacity-30">
+        <div className="about-page__sphere absolute right-0 top-0 h-full w-1/2 flex items-center justify-end pr-8 pointer-events-none opacity-30">
           <PortalScene size={420} variant="mini" />
         </div>
-        <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20">
+        <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20">
           <SectionReveal variant="left">
             <div className="label-chip mb-6">About AURIX</div>
           </SectionReveal>

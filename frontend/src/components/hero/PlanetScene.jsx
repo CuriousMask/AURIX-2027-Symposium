@@ -3,6 +3,14 @@ import * as THREE from 'three'
 
 const PLANET_RADIUS = 1.55
 const ICON_NAMES = ['robot', 'controller', 'code', 'trophy', 'rocket', 'microphone', 'music']
+const COLORS = {
+  deep: '#0A1030',
+  blue: '#258BFF',
+  cyan: '#28D7FF',
+  violet: '#8B5CF6',
+  magenta: '#D946EF',
+  white: '#F2FAFF',
+}
 
 function drawRoundedRect(context, x, y, width, height, radius) {
   context.beginPath()
@@ -24,26 +32,26 @@ function drawAtlasIcon(context, name) {
   context.lineJoin = 'round'
 
   if (name === 'robot') {
-    context.fillStyle = '#0E0720'
-    context.strokeStyle = '#00E5CC'
+    context.fillStyle = COLORS.deep
+    context.strokeStyle = COLORS.cyan
     drawRoundedRect(context, -38, -28, 76, 58, 12)
     context.fill()
     context.stroke()
-    context.strokeStyle = '#FFD60A'
+    context.strokeStyle = COLORS.violet
     context.beginPath()
     context.moveTo(0, -30)
     context.lineTo(0, -46)
     context.stroke()
-    context.fillStyle = '#FFD60A'
+    context.fillStyle = COLORS.violet
     context.beginPath()
     context.arc(0, -52, 6, 0, Math.PI * 2)
     context.fill()
-    context.fillStyle = '#FF2E88'
+    context.fillStyle = COLORS.magenta
     context.beginPath()
     context.arc(-17, -4, 6, 0, Math.PI * 2)
     context.arc(17, -4, 6, 0, Math.PI * 2)
     context.fill()
-    context.strokeStyle = '#FFF7FB'
+    context.strokeStyle = COLORS.white
     context.lineWidth = 5
     context.beginPath()
     context.moveTo(-16, 15)
@@ -53,8 +61,8 @@ function drawAtlasIcon(context, name) {
   }
 
   if (name === 'controller') {
-    context.fillStyle = '#0E0720'
-    context.strokeStyle = '#FF2E88'
+    context.fillStyle = COLORS.deep
+    context.strokeStyle = COLORS.blue
     context.beginPath()
     context.moveTo(-42, -20)
     context.quadraticCurveTo(-54, -20, -58, 4)
@@ -69,18 +77,18 @@ function drawAtlasIcon(context, name) {
     context.closePath()
     context.fill()
     context.stroke()
-    context.strokeStyle = '#00E5CC'
+    context.strokeStyle = COLORS.cyan
     context.beginPath()
     context.moveTo(-34, -4)
     context.lineTo(-10, -4)
     context.moveTo(-22, -16)
     context.lineTo(-22, 8)
     context.stroke()
-    context.fillStyle = '#FFD60A'
+    context.fillStyle = COLORS.violet
     context.beginPath()
     context.arc(30, -7, 7, 0, Math.PI * 2)
     context.fill()
-    context.fillStyle = '#00E5CC'
+    context.fillStyle = COLORS.cyan
     context.beginPath()
     context.arc(46, 8, 7, 0, Math.PI * 2)
     context.fill()
@@ -88,19 +96,19 @@ function drawAtlasIcon(context, name) {
   }
 
   if (name === 'code') {
-    context.strokeStyle = '#00E5CC'
+    context.strokeStyle = COLORS.cyan
     context.beginPath()
     context.moveTo(-25, -36)
     context.lineTo(-53, 0)
     context.lineTo(-25, 36)
     context.stroke()
-    context.strokeStyle = '#FF2E88'
+    context.strokeStyle = COLORS.violet
     context.beginPath()
     context.moveTo(25, -36)
     context.lineTo(53, 0)
     context.lineTo(25, 36)
     context.stroke()
-    context.strokeStyle = '#FFD60A'
+    context.strokeStyle = COLORS.blue
     context.beginPath()
     context.moveTo(12, -42)
     context.lineTo(-12, 42)
@@ -109,8 +117,8 @@ function drawAtlasIcon(context, name) {
   }
 
   if (name === 'trophy') {
-    context.fillStyle = '#FFD60A'
-    context.strokeStyle = '#FFF7FB'
+    context.fillStyle = COLORS.blue
+    context.strokeStyle = COLORS.white
     context.beginPath()
     context.moveTo(-34, -42)
     context.lineTo(34, -42)
@@ -129,7 +137,7 @@ function drawAtlasIcon(context, name) {
     context.lineTo(44, -8)
     context.lineTo(26, 2)
     context.stroke()
-    context.strokeStyle = '#00E5CC'
+    context.strokeStyle = COLORS.cyan
     context.beginPath()
     context.moveTo(0, 28)
     context.lineTo(0, 46)
@@ -142,16 +150,16 @@ function drawAtlasIcon(context, name) {
   if (name === 'rocket') {
     context.save()
     context.rotate(-Math.PI / 4)
-    context.fillStyle = '#FF2E88'
-    context.strokeStyle = '#FFF7FB'
+    context.fillStyle = COLORS.violet
+    context.strokeStyle = COLORS.white
     drawRoundedRect(context, -19, -46, 38, 78, 18)
     context.fill()
     context.stroke()
-    context.fillStyle = '#00E5CC'
+    context.fillStyle = COLORS.cyan
     context.beginPath()
     context.arc(0, -15, 9, 0, Math.PI * 2)
     context.fill()
-    context.strokeStyle = '#FFD60A'
+    context.strokeStyle = COLORS.blue
     context.beginPath()
     context.moveTo(-18, 12)
     context.lineTo(-36, 34)
@@ -168,12 +176,12 @@ function drawAtlasIcon(context, name) {
   }
 
   if (name === 'microphone') {
-    context.fillStyle = '#FF2E88'
-    context.strokeStyle = '#FFF7FB'
+    context.fillStyle = COLORS.violet
+    context.strokeStyle = COLORS.white
     drawRoundedRect(context, -18, -46, 36, 66, 18)
     context.fill()
     context.stroke()
-    context.strokeStyle = '#00E5CC'
+    context.strokeStyle = COLORS.cyan
     context.beginPath()
     context.arc(0, 4, 34, 0, Math.PI)
     context.moveTo(0, 38)
@@ -184,7 +192,7 @@ function drawAtlasIcon(context, name) {
     return
   }
 
-  context.strokeStyle = '#FF2E88'
+  context.strokeStyle = COLORS.magenta
   context.beginPath()
   context.moveTo(16, -42)
   context.lineTo(16, 24)
@@ -197,7 +205,7 @@ function drawAtlasIcon(context, name) {
   context.lineTo(42, -28)
   context.lineTo(16, -42)
   context.stroke()
-  context.fillStyle = '#00E5CC'
+  context.fillStyle = COLORS.cyan
   context.beginPath()
   context.arc(-8, 38, 11, 0, Math.PI * 2)
   context.fill()
@@ -253,31 +261,56 @@ export default function PlanetScene({ onFallback }) {
       return
     }
 
-    context.fillStyle = '#FF2E88'
+    const surface = context.createLinearGradient(0, 0, textureCanvas.width, textureCanvas.height)
+    surface.addColorStop(0, '#11194A')
+    surface.addColorStop(0.52, '#10143A')
+    surface.addColorStop(1, '#080B28')
+    context.fillStyle = surface
     context.fillRect(0, 0, textureCanvas.width, textureCanvas.height)
 
-    const stripes = [
-      [0.500, 0.014], [0.531, 0.018], [0.567, 0.023], [0.608, 0.029],
-      [0.653, 0.036], [0.703, 0.045], [0.759, 0.055], [0.822, 0.068],
-      [0.898, 0.085],
-    ]
-    context.fillStyle = '#0E0720'
-    stripes.forEach(([start, thickness]) => {
-      context.fillRect(0, textureCanvas.height * start, textureCanvas.width, textureCanvas.height * thickness)
-    })
-
-    const highlight = context.createRadialGradient(
-      textureCanvas.width * 0.24,
-      textureCanvas.height * 0.22,
+    const glow = context.createRadialGradient(
+      textureCanvas.width * 0.28,
+      textureCanvas.height * 0.24,
       0,
-      textureCanvas.width * 0.24,
-      textureCanvas.height * 0.22,
-      textureCanvas.width * 0.42,
+      textureCanvas.width * 0.28,
+      textureCanvas.height * 0.24,
+      textureCanvas.width * 0.62,
     )
-    highlight.addColorStop(0, 'rgba(255, 214, 10, 0.24)')
-    highlight.addColorStop(1, 'rgba(255, 214, 10, 0)')
-    context.fillStyle = highlight
+    glow.addColorStop(0, 'rgba(35, 162, 255, 0.42)')
+    glow.addColorStop(0.48, 'rgba(91, 73, 255, 0.16)')
+    glow.addColorStop(1, 'rgba(91, 73, 255, 0)')
+    context.fillStyle = glow
     context.fillRect(0, 0, textureCanvas.width, textureCanvas.height)
+
+    const latitudes = [0.08, 0.18, 0.3, 0.42, 0.5, 0.58, 0.7, 0.82, 0.92]
+    const meridians = 16
+    context.lineWidth = Math.max(1, textureCanvas.width / 900)
+    latitudes.forEach((latitude, index) => {
+      context.strokeStyle = index % 2 === 0 ? 'rgba(40, 215, 255, 0.62)' : 'rgba(37, 139, 255, 0.5)'
+      context.beginPath()
+      context.moveTo(0, textureCanvas.height * latitude)
+      context.lineTo(textureCanvas.width, textureCanvas.height * latitude)
+      context.stroke()
+    })
+    for (let index = 0; index <= meridians; index += 1) {
+      const x = textureCanvas.width * index / meridians
+      context.strokeStyle = index % 4 === 0 ? 'rgba(40, 215, 255, 0.58)' : 'rgba(37, 139, 255, 0.38)'
+      context.beginPath()
+      context.moveTo(x, 0)
+      context.lineTo(x, textureCanvas.height)
+      context.stroke()
+    }
+
+    context.fillStyle = 'rgba(210, 249, 255, 0.85)'
+    for (let x = 0; x <= meridians; x += 2) {
+      latitudes.forEach((latitude, index) => {
+        if (index % 2 === 0) {
+          context.beginPath()
+          context.arc(textureCanvas.width * x / meridians, textureCanvas.height * latitude, 2, 0, Math.PI * 2)
+          context.fill()
+        }
+      })
+    }
 
     const planetTexture = new THREE.CanvasTexture(textureCanvas)
     planetTexture.colorSpace = THREE.SRGBColorSpace
@@ -301,7 +334,7 @@ export default function PlanetScene({ onFallback }) {
     iconAtlasTexture.colorSpace = THREE.SRGBColorSpace
     const iconMaterial = new THREE.SpriteMaterial({
       map: iconAtlasTexture,
-      color: new THREE.Color('#FFF7FB'),
+      color: new THREE.Color(COLORS.white),
       transparent: true,
       opacity: 0.85,
       depthTest: true,
@@ -315,7 +348,7 @@ export default function PlanetScene({ onFallback }) {
     const halo = new THREE.Mesh(
       new THREE.SphereGeometry(1.7, 48, 48),
       new THREE.MeshBasicMaterial({
-        color: new THREE.Color('#FF2E88'),
+        color: new THREE.Color(COLORS.violet),
         transparent: true,
         opacity: 0.135,
         depthWrite: false,
@@ -345,9 +378,9 @@ export default function PlanetScene({ onFallback }) {
     const ring = new THREE.Mesh(
       new THREE.TorusGeometry(2.05, 0.045, 16, 128),
       new THREE.MeshStandardMaterial({
-        color: new THREE.Color('#00E5CC'),
-        emissive: new THREE.Color('#00E5CC'),
-        emissiveIntensity: 1.25,
+        color: new THREE.Color(COLORS.cyan),
+        emissive: new THREE.Color(COLORS.blue),
+        emissiveIntensity: 1.35,
         roughness: 0.35,
       }),
     )
@@ -397,15 +430,15 @@ export default function PlanetScene({ onFallback }) {
       })
     })
 
-    const keyLight = new THREE.DirectionalLight(new THREE.Color('#FF2E88'), 1.2)
+    const keyLight = new THREE.DirectionalLight(new THREE.Color(COLORS.violet), 0.75)
     keyLight.position.set(-3.5, 3.8, 4.5)
     scene.add(keyLight)
 
-    const rimLight = new THREE.DirectionalLight(new THREE.Color('#00E5CC'), 0.8)
+    const rimLight = new THREE.DirectionalLight(new THREE.Color(COLORS.cyan), 0.95)
     rimLight.position.set(4, 1, -3)
     scene.add(rimLight)
 
-    scene.add(new THREE.HemisphereLight(new THREE.Color('#FFF7FB'), new THREE.Color('#0E0720'), 0.35))
+    scene.add(new THREE.HemisphereLight(new THREE.Color(COLORS.white), new THREE.Color('#080B28'), 0.35))
 
     let visible = true
     let pageVisible = !document.hidden
