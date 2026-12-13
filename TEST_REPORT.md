@@ -35,7 +35,7 @@ These are local browser samples, not measurements on physical Android or iOS dev
 
 - Login/signup success, backend error states, logout, and actual protected-route authentication: backend and test accounts are not available.
 - Registration submission: no backend or sandbox is configured; only the frontend preview was exercised.
-- The Three.js `HeroPortal` component is present but is not mounted by the Home page; the current hero uses the animated SVG/CSS `PortalScene`. WebGL rendering, context-loss recovery, device tiers, and 3D chunk size therefore remain unverified.
+- Full visual verification of the mounted hero planet at the requested physical viewport sizes and natural (non-simulated) WebGL context loss is covered in the Planet colour fix verification section below.
 - Lighthouse, axe-core, physical-device frame timing, screenshots, and a full test-runner suite: unavailable in this workspace.
 
 The browser emitted React Router development future-flag warnings; no application errors were observed.
@@ -68,3 +68,29 @@ The browser emitted React Router development future-flag warnings; no applicatio
 | Home screenshot 1440px | PASS | Screenshot recorded at `font-proof/home-final/home-1440.png`. |
 | Reduced motion | PASS IN SOURCE | CSS disables hero loops and parallax; the planet component exits and the SVG sun remains. |
 | Lighthouse mobile performance/accessibility | NOT TESTED | Lighthouse tooling is not configured or available in this workspace. |
+
+## Planet colour fix verification
+
+| Check | Result | Reason / evidence |
+| --- | --- | --- |
+| Baseline production build | PASS | `npm run build` passed before the planet edit on baseline `4fe823f`. |
+| Baseline lint | PASS | `npm run lint` passed before the planet edit on baseline `4fe823f`. |
+| Final production build | PASS | `npm run build` completed successfully. |
+| Final lint | PASS | `npm run lint` completed with zero warnings. |
+| Planet cause identified | PASS | The only light was a yellow point source at the planet center. The magenta material color was valid, the renderer was already sRGB, and default tone mapping was not crushing the color. |
+| 3D chunk growth | PASS | Gzip size changed from 118.78 KB to 119.14 KB (+0.36 KB), below the 20 KB limit. |
+| No added dependencies | PASS | `package.json` and lockfile are unchanged; Three.js remains pinned at `0.168.0`. |
+| WebGL context creation | PASS | The integrated browser reported an available WebGL context. |
+| Context-loss SVG fallback | PASS | Dispatched a simulated `webglcontextlost` event; the 3D canvas unmounted and the SVG artwork remained. |
+| Console/WebGL warnings | PASS | No browser console errors or WebGL warnings/errors were observed during page load and simulated context-loss fallback; only existing React Router future-flag warnings remain. |
+| Planet screenshot colour check | NOT TESTED | Before/after screenshots were captured at 1366×720, 1440×900, and 390×844 output pixels. However, the integrated browser reports a 483×255 CSS viewport for a requested 1366×720 viewport, clipping the planet scene. A supplemental crop shows the magenta body and teal ring, but not the full lower-half banding. |
+| No pure-black planet areas | NOT TESTED | The rendered crop does not expose the whole planet. The texture and material use the requested palette, including #0E0720 rather than pure black. |
+| Title/buttons/countdown/cards layout unchanged | PASS | Only `PlanetScene.jsx` changed in application source; Home layout, card styles, content and routes are untouched. Pixel-position comparison was not reliable due the browser viewport mismatch. |
+| Intro 10-second completion | PASS | Intro initially appeared; after 10.66 seconds it closed and stored `aurix_intro_seen=1`. |
+| Intro Skip | PASS | Skip closed the intro and stored the existing intro session key. |
+| Explore buttons | PASS | Existing `/technical` and `/non-technical` links both reached their original routes. |
+| Reduced-motion static frame | PASS (SOURCE) | Reduced-motion path renders once and does not start the animation-frame loop. |
+| Pause while hidden/off-screen | PASS (SOURCE) | Frame loop stops when the intersection observer reports off-screen or when document visibility changes to hidden. |
+| Resource disposal | PASS (SOURCE) | Cleanup disposes the planet texture, all geometries/materials, and renderer. |
+
+Screenshot files are under `font-proof/planet-colour/`. Their image dimensions were verified, but the CSS viewport limitation prevents claiming a full visual comparison at the requested layouts.
