@@ -786,6 +786,11 @@ textarea:focus {
   align-items: stretch;
 }
 
+.home-event-grid > * {
+  min-width: 0;
+  height: 100%;
+}
+
 .home-event-grid .event-card {
   display: flex;
   flex-direction: column;
