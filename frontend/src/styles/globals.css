@@ -3,6 +3,13 @@
 @tailwind utilities;
 
 :root {
+  --bg: #0E0720;
+  --surface: #1A1030;
+  --magenta: #FF2E88;
+  --sunbeam: #FFD60A;
+  --teal: #00E5CC;
+  --text: #FFF7FB;
+  --muted: #D8CCE6;
   --font-display: "Unbounded", "Trebuchet MS", system-ui, sans-serif;
   --font-body: "Manrope", "Helvetica Neue", Arial, sans-serif;
   --color-bg: #0E0720;
@@ -610,4 +617,276 @@ textarea:focus {
   .btn-primary:hover,
   .btn-creative:hover,
   .btn-secondary:hover { transform: none; }
+}
+
+/* AURIX 2027 final home hero */
+.aurix-hero {
+  min-height: min(100vh, 900px);
+  height: max(100vh, 768px);
+  display: flex;
+  align-items: center;
+  background: var(--bg);
+}
+
+.aurix-hero__content {
+  width: 100%;
+  padding-top: 96px;
+  padding-bottom: 28px;
+}
+
+.aurix-hero__copy {
+  max-width: 620px;
+}
+
+.aurix-hero__title {
+  line-height: 1.05;
+  color: var(--text);
+}
+
+.aurix-hero__title .hero-word:first-child {
+  font-family: var(--font-display);
+  font-size: clamp(2.25rem, 4.6vw, 4.25rem) !important;
+  line-height: 1.05;
+  font-weight: 700;
+  letter-spacing: -0.04em;
+}
+
+.aurix-hero__title .hero-word:last-child {
+  font-family: var(--font-display);
+  font-size: clamp(2.25rem, 4.6vw, 4.25rem) !important;
+  line-height: 1.05;
+  font-weight: 700;
+  letter-spacing: -0.04em;
+  color: var(--text);
+}
+
+.aurix-hero__tagline {
+  color: var(--text);
+  font-size: clamp(1.05rem, 1.8vw, 1.35rem);
+  margin-bottom: 4px;
+}
+
+.aurix-hero__tagline-secondary {
+  color: var(--teal);
+  font-size: 0.78rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  margin-bottom: 8px;
+}
+
+.aurix-hero__college {
+  color: var(--muted);
+  font-size: 0.78rem;
+  margin-bottom: 16px;
+}
+
+.aurix-hero__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  align-items: center;
+}
+
+.aurix-hero__actions .hero-cta {
+  min-height: 48px;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  white-space: nowrap;
+}
+
+.aurix-hero__countdown {
+  margin-top: 14px;
+  max-width: 520px;
+}
+
+.aurix-hero__countdown-label {
+  color: var(--muted);
+  font-size: 0.68rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  margin-bottom: 6px;
+}
+
+.aurix-hero__countdown .countdown-number {
+  color: var(--text);
+  font-size: clamp(1.45rem, 2.5vw, 2.25rem);
+}
+
+.hero-artwork {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+}
+
+.hero-artwork__scene {
+  position: absolute;
+  right: -3%;
+  top: 50%;
+  width: min(58vw, 860px);
+  height: min(82vh, 700px);
+  transform: translateY(-50%);
+  overflow: visible;
+}
+
+.hero-planet-canvas {
+  position: absolute;
+  right: 5.5%;
+  top: 50%;
+  width: min(43vw, 520px);
+  height: min(66vh, 520px);
+  transform: translateY(-50%);
+  pointer-events: auto;
+}
+
+.hero-rings {
+  transform-origin: 520px 300px;
+  animation: hero-ring-rotate 24s linear infinite;
+}
+
+.hero-stars circle {
+  animation: hero-star-twinkle 3.2s ease-in-out infinite alternate;
+}
+
+.hero-stars circle:nth-child(2n) { animation-delay: -1.3s; }
+.hero-stars circle:nth-child(3n) { animation-delay: -2.1s; }
+
+.hero-grid {
+  transform-origin: 500px 470px;
+  animation: hero-grid-drift 8s ease-in-out infinite alternate;
+}
+
+@keyframes hero-ring-rotate {
+  to { transform: rotate(360deg); }
+}
+
+@keyframes hero-star-twinkle {
+  0% { opacity: 0.28; }
+  100% { opacity: 1; }
+}
+
+@keyframes hero-grid-drift {
+  from { transform: translateY(0); }
+  to { transform: translateY(8px); }
+}
+
+/* Equal event cards on the home page */
+.home-event-grid,
+.home-event-grid .event-card,
+.home-event-grid .event-card > a {
+  height: 100%;
+}
+
+.home-event-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 16px;
+  align-items: stretch;
+}
+
+.home-event-grid .event-card {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  border-radius: 16px;
+  border: 1px solid var(--color-border);
+  padding: 24px;
+  background: var(--surface);
+}
+
+.home-event-grid .event-card > a {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  min-height: 0;
+}
+
+.home-event-grid .home-card-icon {
+  height: 120px;
+  flex: 0 0 120px;
+  display: flex;
+  align-items: center;
+  margin-bottom: 16px;
+}
+
+.home-event-grid .home-card-body {
+  flex: 1;
+}
+
+.home-event-grid .home-card-action {
+  margin-top: auto;
+  padding-top: 16px;
+}
+
+@media (max-width: 767px) {
+  .aurix-hero {
+    min-height: 844px;
+    height: auto;
+  }
+
+  .aurix-hero__content {
+    min-height: 844px;
+    display: flex;
+    align-items: flex-start;
+    padding-top: 112px;
+    padding-bottom: 24px;
+  }
+
+  .aurix-hero__copy {
+    max-width: 100%;
+  }
+
+  .aurix-hero .hero-chip {
+    margin-bottom: 12px;
+  }
+
+  .hero-artwork__scene {
+    right: -58%;
+    top: 66%;
+    width: 145vw;
+    height: 58vh;
+    opacity: 0.82;
+  }
+
+  .hero-planet-canvas {
+    right: -12%;
+    top: 66%;
+    width: 82vw;
+    height: 48vh;
+  }
+
+  .aurix-hero__title {
+    margin-bottom: 8px;
+  }
+
+  .aurix-hero__actions {
+    display: grid;
+    grid-template-columns: 1fr;
+    max-width: 290px;
+  }
+
+  .aurix-hero__actions .hero-cta {
+    width: 100%;
+  }
+
+  .aurix-hero__countdown {
+    margin-top: 10px;
+  }
+}
+
+@media (max-width: 429px) {
+  .aurix-hero__tagline-secondary,
+  .aurix-hero__college {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-rings,
+  .hero-stars circle,
+  .hero-grid {
+    animation: none !important;
+  }
 }

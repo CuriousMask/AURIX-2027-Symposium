@@ -1,4 +1,4 @@
-import React, { useState, useEffect, useRef } from 'react'
+import React, { useState, useEffect, useRef, lazy, Suspense } from 'react'
 import { Link } from 'react-router-dom'
 import { motion, useScroll, useTransform, AnimatePresence } from 'framer-motion'
 import { gsap } from 'gsap'
@@ -15,12 +15,15 @@ import {
 import ScrollRevealSection from '../../components/animations/ScrollRevealSection'
 import Countdown from '../../components/common/Countdown'
 import PortalScene from '../../components/portal/PortalScene'
+import HeroArtwork from '../../components/hero/HeroArtwork'
 import IntroSequence from '../../components/portal/IntroSequence'
 import { staggerContainer, staggerFadeUp } from '../../components/animations/motionVariants'
 import { technicalEvents, nonTechnicalEvents, funEvents, chiefGuest, schedule, symposiumInfo, venueInfo } from '../../data/events'
 import { useDimension } from '../../context/DimensionContext'
 
 gsap.registerPlugin(ScrollTrigger)
+
+const PlanetScene = lazy(() => import('../../components/hero/PlanetScene'))
 
 const TECH_ICONS    = { 'cpu': Cpu, 'code-2': Code2, 'database': Database, 'network': Network }
 const NONTECH_ICONS = { 'music': Music, 'mic-2': Mic2, 'palette': Palette, 'gamepad-2': Gamepad2, 'sparkles': Sparkles }
@@ -62,6 +65,8 @@ export default function HomePage() {
 /* ── HERO ─────────────────────────────────────────────────────────────── */
 function HeroSection() {
   const heroRef = useRef(null)
+  const [loadPlanet, setLoadPlanet] = useState(false)
+  const [showPlanet, setShowPlanet] = useState(true)
   const { scrollYProgress } = useScroll({ target: heroRef, offset: ['start start', 'end start'] })
   const portalY = useTransform(scrollYProgress, [0, 1], ['0%', '28%'])
   const heroO   = useTransform(scrollYProgress, [0, 0.65], [1, 0])
@@ -86,27 +91,31 @@ function HeroSection() {
     return () => ctx.revert()
   }, [])
 
+  useEffect(() => {
+    if (!heroRef.current) return
+    const observer = new window.IntersectionObserver(([entry]) => {
+      if (entry.isIntersecting) setLoadPlanet(true)
+    }, { rootMargin: '250px 0px', threshold: 0.01 })
+    observer.observe(heroRef.current)
+    return () => observer.disconnect()
+  }, [])
+
   return (
-    <section ref={heroRef} className="relative min-h-screen flex items-center justify-center overflow-hidden">
-      <div className="absolute inset-0 bg-obsidian" />
-      <div className="absolute inset-0 bg-tech-grid" style={{ opacity: 0.6 }} />
-      <div className="absolute inset-0" style={{ background: 'radial-gradient(ellipse 80% 60% at 50% 40%, rgba(84,43,206,0.18) 0%, transparent 70%)' }} />
-
-      {/* Portal — parallax */}
-      <motion.div
-        className="absolute right-0 top-0 h-full w-full lg:w-1/2 flex items-center justify-center lg:justify-end pointer-events-none"
-        style={{ y: portalY }}
-      >
-        <div style={{ opacity: 0.3 }}>
-          <PortalScene size={580} variant="hero" />
-        </div>
+    <section ref={heroRef} className="aurix-hero relative min-h-screen overflow-hidden">
+      <div className="absolute inset-0" style={{ background: 'var(--color-bg)' }} />
+      <motion.div className="absolute inset-0 pointer-events-none" style={{ y: portalY }}>
+        <HeroArtwork planetSlot={
+          showPlanet && loadPlanet ? (
+            <Suspense fallback={null}>
+              <PlanetScene onFallback={() => setShowPlanet(false)} />
+            </Suspense>
+          ) : null
+        } />
       </motion.div>
+      <div className="absolute inset-0 pointer-events-none" style={{ background: 'linear-gradient(90deg, rgba(14,7,32,.96) 0%, rgba(14,7,32,.72) 42%, rgba(14,7,32,.18) 78%, rgba(14,7,32,.62) 100%)' }} />
 
-      {/* Vignette */}
-      <div className="absolute inset-0 pointer-events-none" style={{ background: 'radial-gradient(ellipse at center, transparent 40%, rgba(8,11,22,0.85) 100%)' }} />
-
-      <motion.div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-24 pb-20" style={{ opacity: heroO }}>
-        <div className="max-w-2xl xl:max-w-3xl">
+      <motion.div className="aurix-hero__content relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8" style={{ opacity: heroO }}>
+        <div className="aurix-hero__copy">
           <div className="hero-chip mb-6 opacity-0">
             <span className="label-chip">
               <span className="w-1.5 h-1.5 rounded-full bg-electric-blue animate-pulse" />
@@ -114,26 +123,26 @@ function HeroSection() {
             </span>
           </div>
 
-          <h1 className="font-display font-bold leading-[1.05] tracking-tightest mb-6">
+          <h1 className="aurix-hero__title font-display font-bold mb-4" aria-label="AURIX 2027">
             <span className="hero-word block text-gradient-aurora opacity-0" style={{ fontSize: 'clamp(4rem,12vw,10rem)' }}>{symposiumInfo.brand}</span>
             <span className="hero-word block text-ice/85 opacity-0" style={{ fontSize: 'clamp(2.5rem,7vw,6rem)' }}>{symposiumInfo.year}</span>
           </h1>
 
-          <p className="hero-sub text-xl sm:text-2xl font-body text-ice/70 mb-1 opacity-0">{symposiumInfo.tagline}</p>
-          <p className="hero-sub text-sm font-body tracking-widest uppercase text-electric-blue/70 mb-8 opacity-0">Ignite. Innovate. Inspire.</p>
-          <p className="hero-sub text-sm font-body opacity-0" style={{ color: 'rgba(244,245,250,0.35)' }}>
-            {symposiumInfo.college}
-          </p>
+          <p className="hero-sub aurix-hero__tagline opacity-0">{symposiumInfo.tagline}</p>
+          <p className="hero-sub aurix-hero__tagline-secondary opacity-0">Ignite. Innovate. Inspire.</p>
+          <p className="hero-sub aurix-hero__college opacity-0">{symposiumInfo.college}</p>
 
-          <div className="hero-count mb-10 opacity-0">
-            <p className="text-xs font-body tracking-widest uppercase mt-6 mb-3" style={{ color: 'rgba(244,245,250,0.25)' }}>Time Remaining</p>
-            <Countdown />
-          </div>
-
-          <div className="flex flex-wrap gap-4">
+          <div className="aurix-hero__actions">
             <Link to="/technical"     className="hero-cta btn-primary opacity-0"><Cpu size={15} /> Explore Technical <ArrowRight size={14} /></Link>
-            <Link to="/non-technical" className="hero-cta btn-creative opacity-0"><Sparkles size={15} /> Non-Technical <ArrowRight size={14} /></Link>
+            <Link to="/non-technical" className="hero-cta btn-creative opacity-0"><Sparkles size={15} /> Explore Non-Technical <ArrowRight size={14} /></Link>
           </div>
+
+          {symposiumInfo.eventDate?.iso && (
+            <div className="hero-count aurix-hero__countdown opacity-0">
+              <p className="aurix-hero__countdown-label">Time Remaining</p>
+              <Countdown />
+            </div>
+          )}
         </div>
       </motion.div>
 
@@ -308,35 +317,35 @@ function TechnicalPreview() {
             <Link to="/technical" className="btn-primary whitespace-nowrap self-start lg:self-auto">Enter Universe <ArrowRight size={16} /></Link>
           </ScrollRevealSection>
         </div>
-        <motion.div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4"
+        <motion.div className="home-event-grid"
           variants={staggerContainer(0.1)} initial="hidden" whileInView="visible" viewport={{ once: true, amount: 0.1 }}>
-          {technicalEvents.map((event, i) => {
+          {technicalEvents.map((event) => {
             const Icon = TECH_ICONS[event.icon] ?? Cpu
             return (
               <motion.div key={event.id} variants={staggerFadeUp}
-                className={`event-card group cursor-pointer p-6 ${i === 0 ? 'lg:col-span-2' : ''}`}
+                className="event-card group cursor-pointer"
                 style={{ borderColor: `${event.accent}1A` }}>
                 <Link to={`/technical/events/${event.slug}`} className="block h-full">
                   {event.image && <img src={event.image} alt="" className="w-full aspect-video object-cover rounded-sm mb-5" />}
-                  <div className="h-px w-full mb-6" style={{ background: `linear-gradient(90deg, ${event.accent}, transparent)` }} />
-                  <div className="flex items-start justify-between mb-5">
+                  <div className="home-card-icon">
                     <div className="w-10 h-10 rounded-sm flex items-center justify-center"
                       style={{ background: `${event.accent}12`, border: `1px solid ${event.accent}28` }}>
                       <Icon size={18} style={{ color: event.accent }} />
                     </div>
-                    <span className="text-xs font-body tracking-widest uppercase" style={{ color: 'rgba(244,245,250,0.15)' }}>0{i + 1}</span>
                   </div>
-                  <h3 className={`font-display font-medium text-ice mb-2 ${i === 0 ? 'text-2xl' : 'text-lg'}`}>{event.title}</h3>
-                  <p className="text-sm font-body leading-relaxed" style={{ color: 'rgba(244,245,250,0.4)' }}>
-                    {event.coming_soon ? 'Details will be announced soon.' : event.description}
-                  </p>
-                  {event.coming_soon && (
-                    <span className="mt-4 inline-block px-2 py-0.5 text-xs font-body rounded-sm"
-                      style={{ background: `${event.accent}0C`, border: `1px solid ${event.accent}20`, color: `${event.accent}99` }}>
-                      Coming Soon
-                    </span>
-                  )}
-                  <div className="mt-6 flex items-center gap-1 text-xs font-body transition-colors duration-200"
+                  <div className="home-card-body">
+                    <h3 className="font-display font-medium text-ice mb-2 text-lg">{event.title}</h3>
+                    <p className="text-sm font-body leading-relaxed" style={{ color: 'rgba(244,245,250,0.4)' }}>
+                      {event.coming_soon ? 'Details will be announced soon.' : event.description}
+                    </p>
+                    {event.coming_soon && (
+                      <span className="mt-4 inline-block px-2 py-0.5 text-xs font-body rounded-sm"
+                        style={{ background: `${event.accent}0C`, border: `1px solid ${event.accent}20`, color: `${event.accent}99` }}>
+                        Coming Soon
+                      </span>
+                    )}
+                  </div>
+                  <div className="home-card-action flex items-center gap-1 text-xs font-body"
                     style={{ color: 'rgba(244,245,250,0.25)' }}>
                     View Details <ArrowRight size={12} />
                   </div>
@@ -376,46 +385,60 @@ function NonTechnicalPreview() {
             <Link to="/non-technical" className="btn-creative whitespace-nowrap self-start lg:self-auto">Enter Universe <ArrowRight size={16} /></Link>
           </ScrollRevealSection>
         </div>
-        <motion.div className="grid grid-cols-1 sm:grid-cols-3 gap-4"
+        <motion.div className="home-event-grid"
           variants={staggerContainer(0.1)} initial="hidden" whileInView="visible" viewport={{ once: true, amount: 0.1 }}>
-          <div className="sm:col-span-2 grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <React.Fragment>
             {nonTechnicalEvents.filter(e => !e.isEsports).map((event) => {
               const Icon = NONTECH_ICONS[event.icon] ?? Music
               return (
                 <motion.div key={event.id} variants={staggerFadeUp}>
                   <Link to={`/non-technical/events/${event.slug}`}
-                    className="block event-card p-6 h-full" style={{ borderColor: `${event.accent}1A` }}>
+                    className="block event-card" style={{ borderColor: `${event.accent}1A` }}>
                     {event.image && <img src={event.image} alt="" className="w-full aspect-video object-cover rounded-sm mb-4" />}
-                    <div className="w-9 h-9 rounded-full flex items-center justify-center mb-4"
-                      style={{ background: `${event.accent}18`, border: `1px solid ${event.accent}28` }}>
-                      <Icon size={16} style={{ color: event.accent }} />
+                    <div className="home-card-icon">
+                      <div className="w-9 h-9 rounded-full flex items-center justify-center"
+                        style={{ background: `${event.accent}18`, border: `1px solid ${event.accent}28` }}>
+                        <Icon size={16} style={{ color: event.accent }} />
+                      </div>
                     </div>
-                    <h3 className="font-display font-medium text-ice text-base mb-1">{event.title}</h3>
-                    <p className="text-xs font-body" style={{ color: 'rgba(244,245,250,0.35)' }}>
-                      {event.coming_soon ? 'Details will be announced soon.' : event.description}
-                    </p>
+                    <div className="home-card-body">
+                      <h3 className="font-display font-medium text-ice text-base mb-1">{event.title}</h3>
+                      <p className="text-xs font-body" style={{ color: 'rgba(244,245,250,0.35)' }}>
+                        {event.coming_soon ? 'Details will be announced soon.' : event.description}
+                      </p>
+                    </div>
+                    <div className="home-card-action flex items-center gap-1 text-xs font-body" style={{ color: 'rgba(244,245,250,0.25)' }}>
+                      View Details <ArrowRight size={12} />
+                    </div>
                   </Link>
                 </motion.div>
               )
             })}
-          </div>
+          </React.Fragment>
           {nonTechnicalEvents.filter(e => e.isEsports).map(event => (
             <motion.div key={event.id} variants={staggerFadeUp}>
               <Link to={`/non-technical/events/${event.slug}`}
                 className="block relative event-card p-6 h-full overflow-hidden group"
                 style={{ background: 'rgba(255,107,107,0.05)', borderColor: 'rgba(255,107,107,0.28)' }}>
                 {event.image && <img src={event.image} alt="" className="w-full aspect-video object-cover rounded-sm mb-5" />}
-                <div className="label-chip mb-3" style={{ borderColor: 'rgba(255,107,107,0.4)', color: '#FF6B6B' }}>Featured</div>
-                <div className="w-14 h-14 rounded-sm flex items-center justify-center mb-4"
-                  style={{ background: 'rgba(255,107,107,0.14)', border: '1px solid rgba(255,107,107,0.3)' }}>
-                  <Gamepad2 size={26} style={{ color: '#FF6B6B' }} />
+                <div className="home-card-icon">
+                  <div className="w-14 h-14 rounded-sm flex items-center justify-center"
+                    style={{ background: 'rgba(255,107,107,0.14)', border: '1px solid rgba(255,107,107,0.3)' }}>
+                    <Gamepad2 size={26} style={{ color: '#FF6B6B' }} />
+                  </div>
                 </div>
-                <h3 className="font-display font-medium text-2xl text-ice mb-2">{event.title}</h3>
-                <p className="text-sm font-body leading-relaxed mb-4" style={{ color: 'rgba(244,245,250,0.5)' }}>{event.tagline}</p>
-                <p className="text-xs font-body leading-relaxed p-3 rounded-sm"
-                  style={{ color: 'rgba(255,107,107,0.7)', border: '1px solid rgba(255,107,107,0.2)', background: 'rgba(255,107,107,0.05)' }}>
-                  {event.esportsNote}
-                </p>
+                <div className="home-card-body">
+                  <div className="label-chip mb-3" style={{ borderColor: 'rgba(255,107,107,0.4)', color: '#FF6B6B' }}>Featured</div>
+                  <h3 className="font-display font-medium text-2xl text-ice mb-2">{event.title}</h3>
+                  <p className="text-sm font-body leading-relaxed mb-4" style={{ color: 'rgba(244,245,250,0.5)' }}>{event.tagline}</p>
+                  <p className="text-xs font-body leading-relaxed p-3 rounded-sm"
+                    style={{ color: 'rgba(255,107,107,0.7)', border: '1px solid rgba(255,107,107,0.2)', background: 'rgba(255,107,107,0.05)' }}>
+                    {event.esportsNote}
+                  </p>
+                </div>
+                <div className="home-card-action flex items-center gap-1 text-xs font-body" style={{ color: 'rgba(244,245,250,0.25)' }}>
+                  View Details <ArrowRight size={12} />
+                </div>
               </Link>
             </motion.div>
           ))}

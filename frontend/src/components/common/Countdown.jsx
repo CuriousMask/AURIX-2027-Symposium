@@ -1,9 +1,11 @@
 import React, { useState, useEffect } from 'react'
 import { symposiumInfo } from '../../data/events'
 
-const EVENT_DATE = new Date(symposiumInfo.eventDate.iso)
+const EVENT_DATE = symposiumInfo.eventDate?.iso ? new Date(symposiumInfo.eventDate.iso) : null
+const EVENT_DATE_VALID = EVENT_DATE && !Number.isNaN(EVENT_DATE.getTime())
 
 function getTimeLeft() {
+  if (!EVENT_DATE_VALID) return { days: 0, hours: 0, minutes: 0, seconds: 0, over: true, invalid: true }
   const now  = new Date()
   const diff = EVENT_DATE - now
 
@@ -30,6 +32,8 @@ export default function Countdown({ className = '' }) {
     { label: 'Minutes', value: time.minutes },
     { label: 'Seconds', value: time.seconds },
   ]
+
+  if (time.invalid) return null
 
   if (time.over) {
     return (
