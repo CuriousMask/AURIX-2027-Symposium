@@ -32,3 +32,14 @@ No routes, event data, API calls, authentication logic, storage keys, form field
 - `TEST_REPORT.md`: recorded baseline/final build and lint, chunk size, browser interaction checks, screenshot constraints, and unverified visual checks.
 - `font-proof/planet-colour/before-1366x720.png`, `before-1440x900.png`, `before-390x844.png`, and matching `after-*.png`: before/after home screenshots at the requested output pixel dimensions.
 - `font-proof/planet-colour/planet-detail-after.png`: supplemental close-up showing the magenta body and teal ring.
+
+## Hero detail and mobile overlap (`hero-detail`)
+
+- `frontend/src/components/hero/PlanetScene.jsx`: retained the magenta banded planet and added a translucent shell, a shared hand-drawn icon atlas, three tilted icon orbits, orbit/pulse motion, reduced-motion static rendering, viewport/tab pausing, context-loss fallback, and full resource disposal.
+- `frontend/src/components/hero/HeroArtwork.jsx`: added original hand-drawn SVG versions of all seven scene icons for the WebGL fallback.
+- `frontend/src/pages/Home/index.jsx`: stabilized the WebGL fallback callback so unrelated hero renders do not tear down and recreate the scene.
+- `frontend/src/styles/globals.css`: kept artwork pointer-transparent behind the hero copy and tuned the mobile scrim/artwork treatment for the overlapping composition.
+- Icon source: all artwork is original inline SVG/canvas drawing in `HeroArtwork.jsx` and `PlanetScene.jsx`; no external icon assets or traced references were used. The set is robot head, game controller, code brackets, trophy, rocket, microphone, and music note (four icons on mobile).
+- `hero-proof/before/{375x844,390x844,1366x768,1440x900}.png`: recaptured the baseline home page after dismissing its intro overlay.
+- `hero-proof/after/{375x844,390x844,1366x768,1440x900}.png`: captured the updated home hero at matching viewport dimensions.
+- `TEST_REPORT.md`: added hero-detail verification, exact responsive rectangle measurements, chunk-size comparison, and environment limitations.

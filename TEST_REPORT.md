@@ -94,3 +94,31 @@ The browser emitted React Router development future-flag warnings; no applicatio
 | Resource disposal | PASS (SOURCE) | Cleanup disposes the planet texture, all geometries/materials, and renderer. |
 
 Screenshot files are under `font-proof/planet-colour/`. Their image dimensions were verified, but the CSS viewport limitation prevents claiming a full visual comparison at the requested layouts.
+
+## Hero detail and mobile overlap (`hero-detail`)
+
+| Check | Result | Reason / evidence |
+| --- | --- | --- |
+| Baseline production build and lint | PASS | Both passed on baseline `ae57e13`; the unchanged baseline was rebuilt to measure its 3D chunk. |
+| Final production build and lint | PASS | `npm run build` and `npm run lint` passed after the hero changes. |
+| Test runner | NOT TESTED | No test script or test suite is configured in `frontend/package.json`. |
+| Mobile text/action rectangles | PASS | `getBoundingClientRect()` comparison at 320, 375, 390, and 430px found 0px difference for title, tagline, institution, both Explore links, and countdown. The institution is `display:none` below 430px in both baseline and final layouts. |
+| Horizontal overflow | PASS | No overflow at 320, 375, 390, 430, 768, 1024, 1366, 1440, or 1920px (`scrollWidth` did not exceed `innerWidth`). |
+| Explore touch-target height | PASS | Both hero links measured 50px tall at all tested widths, exceeding 44px. |
+| First-screen content at 390×844 | PASS | Title, tagline, both Explore links, and countdown fit above the fold; countdown ends at about y=468px. No Register Now hero CTA exists in the baseline, and no new text or destination was added. |
+| Mobile artwork overlap | PASS | Artwork occupies the hero layer behind the copy; matching before/after element rectangles remained unchanged at the four mobile widths. |
+| Text/button contrast | PASS | Computed palette contrast against `#0E0720`: magenta title endpoint 5.61:1, sunbeam endpoint 13.90:1, white text 18.65:1, and dark button text on magenta 5.61:1. All exceed 4.5:1. |
+| Desktop split layout | PASS | Desktop screenshots retain the split composition. Title, tagline, institution, countdown, and action vertical positions/heights matched at 1366×768 and 1440×900. |
+| Desktop button pixel-width comparison | NOT TESTED | The baseline browser reported its Manrope font faces in error while the final browser loaded Manrope; text-dependent button widths and the second button's x-position therefore differ. No button sizing rules changed in this branch. |
+| Planet screenshots | PASS | Before/after screenshots are present at 375×844, 390×844, 1366×768, and 1440×900. Final desktop captures show magenta banding, visible original icons, and a teal ring; the planet's dark bands use `#0E0720`, not pure black. All PNG dimensions match their filenames. |
+| Icon source | PASS | Seven original canvas-drawn icons on desktop and four on mobile; the SVG fallback contains the same seven original hand-drawn icons. |
+| Reduced-motion static frame | PASS | With reduced motion emulated, WebGL draw calls remained at 14 before and after a further two seconds; no orbit/pulse frame loop ran. |
+| WebGL context-loss fallback | PASS | A simulated `webglcontextlost` event was prevented; the canvas unmounted and the SVG with seven fallback icons remained visible. |
+| 3D chunk size | PASS | Gzip size is 119.14 kB on baseline and 122.39 kB after the change (+3.25 kB), within the +30 kB limit. Three.js remains pinned at `0.168.0`; no dependency was added. |
+| Intro Skip | PASS | Clicking Skip dismissed the intro and set the existing `sessionStorage.aurix_intro_seen` key. |
+| Exact 10-second intro duration | NOT TESTED | The intro auto-completed, but the DevTools page's observed duration varied with startup/background timer scheduling (about 11.34s from the first visible poll). The existing `setTimeout(exitIntro, 10000)` behavior was not changed. |
+| Explore Technical and Explore Non-Technical | PASS | Clicking the existing links navigated to `/technical` and `/non-technical`, respectively. |
+| Countdown | PASS | The configured event date (`2027-01-30`) renders a numeric countdown; the existing date gate and countdown component were not changed. |
+| Console and network | PASS | No runtime exceptions, console errors, or failed requests were observed after reload. Existing React Router v7 future-flag warnings remain. |
+| GPU frame time / throttled mobile profile | NOT TESTED | This environment has no representative throttled mobile GPU profiler; requestAnimationFrame cadence is not a substitute for measured render time. |
+| Lighthouse / physical-device accessibility | NOT TESTED | Lighthouse and physical-device testing are not configured in this workspace. |
